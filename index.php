@@ -67,7 +67,7 @@ if (!$pay['cod'] && !$pay['bkash'] && !$pay['nagad']) $pay['cod'] = true;
 $json = json_encode([
     'items' => array_values(array_filter($list, fn($p) => $p['type'] === 'item')),
     'trees' => array_values(array_filter($list, fn($p) => $p['type'] === 'tree')),
-    'cats' => array_map(fn($c) => ['id' => $c['id'], 'name' => $c['name']], $cats),
+    'cats' => array_map(fn($c) => ['id' => $c['id'], 'name' => $c['name'], 'img' => img_url($c['img'])], $cats),
     'wa' => $wa, 'tel' => $tel, 'dd' => $dd, 'do' => $do, 'free' => $free, 'pay' => $pay, 'pixel' => $pixel !== '',
 ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS);
 
@@ -809,6 +809,37 @@ body.r-shop #products{padding-top:30px!important;min-height:70vh}
 }
 .pvt .price{font-size:26px}.pvt .price.ask{font-size:19px}
 .pvmain img{aspect-ratio:1/1!important;height:auto!important;width:100%!important;max-height:none}
+
+/* category / shop page banner (owner Nov 28: must feel like its own page) */
+.phead{text-align:left;padding:0 0 26px;animation:none}
+.pban{position:relative;border-radius:24px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;background:#5a0a15;box-shadow:0 18px 40px rgba(58,6,16,.18)}
+.pban:before{content:"";position:absolute;inset:0;background:var(--bg) center/cover no-repeat;transform:scale(1.06);transition:transform 1.2s ease}
+.phead.anim .pban:before{animation:pbZoom 1.4s ease both}
+.pban:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,6,16,.95) 0%,rgba(90,10,21,.82) 45%,rgba(90,10,21,.25) 100%)}
+.pbin{position:relative;z-index:1;padding:30px 36px;color:#fff;max-width:640px}
+.pban .crumb{justify-content:flex-start;color:rgba(255,255,255,.7);margin-bottom:14px}
+.pban .crumb a{color:#f3d58a}.pban .crumb b{color:#fff}
+.pkick{display:block;font-family:"Playfair Display",serif;font-style:italic;color:#e8c77a;font-size:17px}
+.pban h1{color:#fff;margin:2px 0 6px;font-size:clamp(32px,4.4vw,52px)}
+.pban p{color:rgba(255,255,255,.88);font-size:15.5px}
+.pcount{display:inline-block;margin-top:14px;background:#fff;color:#8a1020;font-weight:700;font-size:13px;padding:6px 14px;border-radius:30px}
+.phead.anim .pbin>*{animation:cgUp .6s ease both}
+.phead.anim .pbin>*:nth-child(2){animation-delay:.06s}.phead.anim .pbin>*:nth-child(3){animation-delay:.12s}.phead.anim .pbin>*:nth-child(4){animation-delay:.18s}.phead.anim .pbin>*:nth-child(5){animation-delay:.24s}
+body.r-shop #pgrid .card{animation:cgUp .55s ease both}
+body.r-shop #pgrid .card:nth-child(2){animation-delay:.05s}body.r-shop #pgrid .card:nth-child(3){animation-delay:.1s}body.r-shop #pgrid .card:nth-child(4){animation-delay:.15s}body.r-shop #pgrid .card:nth-child(n+5){animation-delay:.2s}
+@keyframes pbZoom{from{transform:scale(1.18)}to{transform:scale(1.06)}}
+body.r-shop #products{padding-top:22px!important}
+@media (max-width:760px){
+ .pban{min-height:190px;border-radius:18px}
+ .pbin{padding:20px 18px}
+ .pban:after{background:linear-gradient(90deg,rgba(58,6,16,.95) 0%,rgba(90,10,21,.8) 60%,rgba(90,10,21,.45) 100%)}
+ .pban p{font-size:14px}
+ body.r-shop #products{padding-top:14px!important}
+}
+.pcode{font-size:13.5px;color:var(--muted);letter-spacing:.3px;margin-top:-4px}
+.pcode b{color:var(--em2);font-family:"Poppins",sans-serif;font-weight:600;background:#f6ecdc;border:1px solid #ecdcc8;border-radius:8px;padding:2px 9px;margin-left:4px}
+/* size tag moved bottom-left so the ♡ button never covers it */
+.card .img .size{top:auto!important;right:auto!important;left:10px;bottom:10px;background:rgba(58,6,16,.82);color:#f3d58a;backdrop-filter:blur(4px)}
 </style>
 </head>
 <body>
@@ -1081,7 +1112,10 @@ function off(p){return p.price&&p.old>p.price?Math.round(100-p.price/p.old*100):
 function pick(p){return p.sizes.length||p.colors.length}
 function stars(r){r=Math.round(r);return '<span class="stars">'+'★'.repeat(r)+'<i>'+'★'.repeat(5-r)+'</i></span>'}
 function priceHTML(p){return p.price?'<span class="price">'+tk(p.price)+(p.old>p.price?' <s>'+tk(p.old)+'</s>':'')+'</span>':'<span class="price ask">'+L('দাম জানতে মেসেজ করুন','Message us for price')+'</span>'}
-function waLink(p,q,s,c){var t="Hello! 🎄 Christmas Gallery theke order korte chai:\n"+p.name+(p.size?" ("+p.size+")":"")+(s?"\nSize: "+s:"")+(c?"\nColor: "+c:"")+"\nQuantity: "+q+(p.price?"\nPrice: "+p.price+" tk":"")+"\n\nAmar naam:\nPhone:\nAddress:";return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function pcode(p){return 'CG-'+String(p.id).replace(/^cg/i,'').toUpperCase()}
+function absu(u){try{return new URL(u,location.href).href}catch(e){return u}}
+function plink(p){return absu('#product/'+p.id).replace(/#.*#/,'#')}
+function waLink(p,q,s,c){var t="Hello! 🎄 Christmas Gallery theke ei product ta nite chai:\n\n"+"🛍️ "+p.name+(p.size?" ("+p.size+")":"")+"\n🔖 Code: "+pcode(p)+(s?"\nSize: "+s:"")+(c?"\nColor: "+c:"")+"\nQuantity: "+q+(p.price?"\nPrice: "+p.price+" tk":"\nDam ta janaben please")+"\n📷 Photo: "+absu(String(p.img).replace(/\.webp$/i,'.jpg'))+"\n🔗 Link: "+plink(p)+"\n\nAmar naam:\nPhone:\nAddress:";return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function badges(p,tree){var o=off(p),b='';
  if(o)b='<span class="badge off">-'+num(o)+'%</span>';
  else if(p.fl)b='<span class="badge">'+L('ফ্ল্যাশ সেল','Flash sale')+'</span>';
@@ -1117,7 +1151,10 @@ function toggleWish(id){id=String(id);var i=WISH.indexOf(id);if(i>-1)WISH.splice
 var ROUTE='home',BASETITLE=document.title;
 function renderPhead(n){var h=document.getElementById('phead');if(!h)return;if(ROUTE==='home'){h.innerHTML='';return}
  var ck=CFG.cats.find(function(k){return k.id===CAT}),t=WMODE?L('আমার পছন্দের তালিকা','My wishlist'):ck?ck.name:L('সব প্রোডাক্ট','All products');
- h.innerHTML='<nav class="crumb"><a href="#top">'+L('হোম','Home')+'</a><span>/</span>'+(WMODE||ck?'<a href="#shop">'+L('শপ','Shop')+'</a><span>/</span>':'')+'<b>'+esc(t)+'</b></nav><h1>'+esc(t)+'</h1><p>'+L(num(n)+'টি প্রোডাক্ট',n+' products')+'</p>'}
+ var bg=ck&&ck.img?ck.img:(TREES[0]&&TREES[0].img)||'';
+ var sub=WMODE?L('আপনার ♡ দেওয়া প্রোডাক্টগুলো এখানে','Products you saved with ♡'):ck?L('Christmas Gallery-র বাছাই করা '+ck.name,'Handpicked '+ck.name+' from Christmas Gallery'):L('সব Christmas আইটেম এক জায়গায়','Every Christmas item in one place');
+ h.innerHTML='<div class="pban"'+(bg?' style="--bg:url(\''+esc(bg)+'\')"':'')+'><div class="pbin"><nav class="crumb"><a href="#top">'+L('হোম','Home')+'</a><span>/</span>'+(WMODE||ck?'<a href="#shop">'+L('শপ','Shop')+'</a><span>/</span>':'')+'<b>'+esc(t)+'</b></nav><span class="pkick">'+(WMODE?'Wishlist':ck?'Shop by category':'The Collection')+'</span><h1>'+esc(t)+'</h1><p>'+esc(sub)+'</p><span class="pcount">'+L(num(n)+'টি প্রোডাক্ট',n+' products')+'</span></div></div>';
+ h.classList.remove('anim');void h.offsetWidth;h.classList.add('anim')}
 function route(){var h=decodeURIComponent(location.hash.replace(/^#\/?/,'')),m,prev=ROUTE;
  WMODE=false;
  if(h==='products'||h==='shop'){ROUTE='shop';CAT=''}
@@ -1206,7 +1243,7 @@ function showProduct(id){var p=ALL[id];if(!p)return false;MP={p:p,s:p.sizes[0]||
  document.getElementById('rgrid').innerHTML=rel.map(function(x){return card(x,x.type==='tree')}).join('');
  document.title=p.name+' | '+CFG.store;px('ViewContent',{content_ids:[String(p.id)],content_name:p.name,content_type:'product',value:p.price,currency:'BDT'});return true}
 function renderModal(){if(!MP)return;var p=MP.p,o=off(p),mt=document.getElementById('pt');
- var h=(p.size?'<span class="ptag">'+esc(p.size)+'</span>':'')+'<h1 class="pvh">'+esc(p.name)+'</h1>'+
+ var h=(p.size?'<span class="ptag">'+esc(p.size)+'</span>':'')+'<h1 class="pvh">'+esc(p.name)+'</h1>'+'<div class="pcode">'+L('প্রোডাক্ট কোড','Product code')+': <b>'+pcode(p)+'</b></div>'+
   (p.rc?'<div class="rc">'+stars(p.rating)+' '+num(p.rating)+' ('+L(num(p.rc)+'টি রিভিউ',p.rc+' reviews')+')</div>':'')+
   '<div>'+priceHTML(p)+(o?' <span class="badge off" style="position:static;display:inline-block;margin-left:6px">-'+num(o)+'%</span>':'')+'</div>'+lowq(p)+
   '<p style="color:var(--muted)">'+esc(desc(p))+'</p>';
@@ -1278,7 +1315,7 @@ document.getElementById('st-form').addEventListener('submit',function(e){
  (STATIC?Promise.resolve({ok:1,no:'',total:sub()+delivery(),ship:delivery(),wa:1}):DEMO?demoOrder(payload):fetch('shop-api.php?a=order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json()}))
  .then(function(r){
   if(!r.ok)throw new Error(r.error||'error');
-  var txt=lines.map(function(i){return '- '+i.name+(i.size?' ('+i.size+')':'')+(i.v?' ['+i.v+']':'')+' x'+i.qty+' = '+(i.price*i.qty)+' tk'}).join('\n');
+  var txt=lines.map(function(i){return '- ['+pcode(i)+'] '+i.name+(i.size?' ('+i.size+')':'')+(i.v?' ['+i.v+']':'')+' x'+i.qty+' = '+(i.price*i.qty)+' tk'}).join('\n');
   var msg='Hello! 🎄 Ami website theke order korte chai.'+(r.no?'\nOrder: '+r.no:'')+'\n'+txt+'\nDelivery: '+r.ship+' tk\nTotal: '+r.total+' tk'+(pay!=='cod'?'\nPayment: '+pay+' (TrxID '+f.trx.value+')':'')+'\n\nNaam: '+f.cname.value+'\nPhone: '+ph+'\nAddress: '+f.address.value;
   document.getElementById('d-code').textContent=r.no;document.getElementById('d-total').textContent=tk(r.total);
   var wl='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);document.getElementById('d-wa').href=wl;
