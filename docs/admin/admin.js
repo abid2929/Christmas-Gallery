@@ -294,7 +294,7 @@ async function saveOrder(no) {
   const j = await api("order_update", { no, status: $("#ost").value, admin_note: $("#onote").value, paid: $("#opaid").checked });
   if (j.error) return toast(j.error); toast("Order updated ✓"); closeModal(); await load("orders", true); bell(); route();
 }
-async function delOrder(no) { if (!confirm("Delete order " + no + "? This cannot be undone.")) return; const j = await api("order_del", { no }); if (j.error) return toast(j.error); closeModal(); await load("orders", true); route() }
+async function delOrder(no) { if (!confirm("অর্ডার " + no + " ডিলিট করবেন? পরে আর ফেরত আনা যাবে না।")) return; const j = await api("order_del", { no }); if (j.error) return toast(j.error); closeModal(); await load("orders", true); route() }
 async function sendCourier(no, b) { if (b) b.disabled = true; const j = await api("courier_send", { no }); if (b) b.disabled = false; if (j.error) return toast(j.error); toast("Sent to Steadfast ✓ Tracking: " + (j.courier.tracking_code || j.courier.code || "")); closeModal(); await load("orders", true); route() }
 function invoice(no) {
   const o = (DB.orders || []).find(o => o.no === no); if (!o) return; const s = (DB.site || {}).store || {};

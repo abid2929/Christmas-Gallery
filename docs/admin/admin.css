@@ -153,4 +153,6 @@ details.adv>summary{cursor:pointer;font-weight:700;padding:12px 0;color:#7a5a20;
 #glist input[type=file]{width:100%;font-size:13px;padding:6px;border:2px dashed #d8c9a8;border-radius:12px;background:#fffdf8}
 #glist input[type=file]::file-selector-button{background:#8a1020;color:#fff;border:0;border-radius:10px;padding:12px 16px;margin-right:10px;font-weight:700;font-size:14px}
 
+.acts .dl .dlt{font-size:12px;font-weight:700;margin-left:4px}.acts .dl{width:auto!important;padding:0 10px!important}
+
 #demoBar{display:none!important}.is-demo .side{top:0!important}

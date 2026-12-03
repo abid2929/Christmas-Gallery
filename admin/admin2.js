@@ -22,12 +22,12 @@ async function Products(V) {
       <td>${thumb(x)}</td><td><b>${esc(x.n)}</b><br><span class="mu sm">${esc(x.b)}</span></td><td><span class="tag">${esc(catName(x._k))}</span></td>
       <td>${x.p ? `<b style="color:var(--ac)">${tk(x.p)}</b>${x.o ? ` <s class="mu sm">${tk(x.o)}</s><span class="disc">-${disc(x)}%</span>` : ""}` : '<span class="mu sm">Ask on WhatsApp</span>'}</td>
       <td class="sm">${esc(x.sz || "—")}</td><td>${stockCell(x)}</td><td>${badges(x)}</td>
-      <td><div class="acts"><a href="#product/${esc(x.id)}" title="Edit">${ic("edit")}</a><button class="dl" title="Delete" onclick="delProd('${esc(x.id)}')">${ic("trash")}</button></div></td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No products match.</div>';
+      <td><div class="acts"><a href="#product/${esc(x.id)}" title="Edit">${ic("edit")}</a><button class="dl" title="Delete" onclick="delProd('${esc(x.id)}')">${ic("trash")}<span class="dlt">Delete</span></button></div></td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No products match.</div>';
   };
   $("#pq").oninput = e => { q = e.target.value.toLowerCase().trim(); draw() }; $("#pc").onchange = e => { fc = e.target.value; draw() }; $("#ps").onchange = e => { fs = e.target.value; draw() }; $("#pb").onchange = e => { fb = e.target.value; draw() };
   draw();
 }
-async function delProd(id) { const f = findProd(id); if (!f || !confirm(`Delete "${f.x.n}"?`)) return; DB.products[f.k].splice(f.j, 1); if (await save("products")) { toast("Deleted ✓"); route() } }
+async function delProd(id) { const f = findProd(id); if (!f || !confirm(`"${f.x.n}" প্রোডাক্টটা ডিলিট করবেন? পরে আর ফেরত আনা যাবে না।`)) return; DB.products[f.k].splice(f.j, 1); if (await save("products")) { toast("Deleted ✓"); if (location.hash.startsWith("#product/")) location.hash = "products"; else route() } }
 
 const QUICK_COLORS = { Black: "#111", White: "#fff", Brown: "#7a4a24", Grey: "#888", Blue: "#2563eb", Red: "#e23b3b", Pink: "#ec4899", Green: "#16a34a", Yellow: "#facc15", Purple: "#7c3aed", Orange: "#f97316", Beige: "#e8d8b8" };
 async function ProductEdit(V, id) {
@@ -56,7 +56,7 @@ async function ProductEdit(V, id) {
     <div class="fld"><label>Other highlights <i>(separate with commas, max 3 show on the card)</i></label><input name="hl" id="hlin" value="${esc(Array.isArray(x.hl) ? x.hl.join(", ") : (x.hl || ""))}" placeholder="e.g. ১৪% ছাড়, স্টক সীমিত"></div>
     <div class="chips" style="margin-top:6px"><span class="hint">Quick add:</span>${["১০% ছাড়", "১৪% ছাড়", "২০% ছাড়", "নতুন", "বেস্ট সেলার", "স্টক সীমিত", "গিফটের জন্য দারুণ", "Premium", "চার্চের জন্য"].map(t => `<button type="button" class="chip" onclick="addHl('${t}')">+ ${t}</button>`).join("")}</div></div>
    <div class="chk"><label><input type="checkbox" name="ft" ${x.ft ? "checked" : ""}> Featured</label><label><input type="checkbox" name="fs" ${x.fs ? "checked" : ""}> Flash sale offer</label><label><input type="checkbox" name="nw" ${x.nw ? "checked" : ""}> New arrival</label><label><input type="checkbox" name="bs" ${x.bs ? "checked" : ""}> Best seller</label><label><input type="checkbox" name="off" ${x.off ? "checked" : ""}> Hide from website</label></div>
-   <div class="filters"><button class="btn">${ic("check")} ${isNew ? "Publish product" : "Save product"}</button><a class="btn w" href="#products">← Cancel and go back</a></div></form>`;
+   <div class="filters"><button class="btn">${ic("check")} ${isNew ? "Publish product" : "Save product"}</button><a class="btn w" href="#products">← Cancel and go back</a>${isNew ? "" : `<button type="button" class="btn rd" style="margin-left:auto" onclick="delProd('${esc(x.id)}')">${ic("trash")} Delete product</button>`}</div></form>`;
   const drawColors = () => { $("#clist").innerHTML = colors.length ? colors.map((c, i) => `<span class="chip on"><i style="background:${QUICK_COLORS[c] || "#ccc"}"></i>${esc(c)} <span class="x" onclick="rmColor(${i})">✕</span></span>`).join("") : '<span class="hint">No colours (fine for most items)</span>'; drawGal() };
   const drawGal = () => {
     $("#glist").innerHTML = gal.map((g, i) => `<div class="gal"><div class="pv">${g.s ? `<img src="${esc(imgSrc(g.s))}" data-r="${esc(g.r || "")}" onerror="if(this.dataset.r&&this.src!==this.dataset.r)this.src=this.dataset.r">` : "No image"}</div><div class="form" style="gap:8px">
@@ -67,7 +67,7 @@ async function ProductEdit(V, id) {
   window.addColor = c => { c = (c || "").trim(); if (c && !colors.includes(c)) colors.push(c); $("#cnew").value = ""; drawColors() };
   window.rmColor = i => { colors.splice(i, 1); drawColors() };
   window.addGal = () => { gal.push({ s: "", c: "" }); drawGal() };
-  window.rmGal = i => { gal.splice(i, 1); drawGal() };
+  window.rmGal = i => { if (!confirm("এই ছবিটা সরিয়ে দেবেন? (Save চাপলে চূড়ান্ত হবে)")) return; gal.splice(i, 1); drawGal() };
   window.galFile = async (i, inp) => { const f0 = inp.files[0]; if (!f0) return; const p = await upFile(f0); if (p) { gal[i].s = p; gal[i].r = ""; drawGal() } };
   window.galUrl = (i, v) => { v = v.trim(); if (v && !/^https:\/\//.test(v)) return toast("Use an https:// link"); gal[i].s = v; gal[i].r = ""; drawGal() };
   window.galColor = (i, c) => { gal[i].c = c; drawGal() };
@@ -160,7 +160,7 @@ async function saveCat(k) {
   DB.products[c.k] = DB.products[c.k] || [];
   if (await save("categories") && await save("products")) { toast("Category saved ✓"); closeModal(); route() }
 }
-async function delCat(k) { if ((DB.products[k] || []).length) return toast("Move or delete its products first"); if (!confirm("Delete this category?")) return; DB.categories = DB.categories.filter(c => c.k !== k); delete DB.products[k]; if (await save("categories") && await save("products")) route() }
+async function delCat(k) { if ((DB.products[k] || []).length) return toast("Move or delete its products first"); if (!confirm("এই সেকশন (ক্যাটাগরি) ডিলিট করবেন?")) return; DB.categories = DB.categories.filter(c => c.k !== k); delete DB.products[k]; if (await save("categories") && await save("products")) route() }
 
 /* ---------- catalog collections ---------- */
 async function Collections(V) {
@@ -176,7 +176,7 @@ function editCol(i) {
    <div class="mf"><button class="btn w" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveCol(${i})">Save</button></div>`, true);
 }
 async function saveCol(i) { const F = new FormData($("#colf")); const name = F.get("name").toString().trim(); if (!name) return toast("Give it a name"); const c = { name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), ids: F.getAll("ids"), on: F.get("on") ? 1 : 0 }; if (i > -1) DB.collections[i] = c; else DB.collections.push(c); if (await save("collections")) { toast("Collection saved ✓"); closeModal(); route() } }
-async function delCol(i) { if (!confirm("Delete this collection? Products stay in the shop.")) return; DB.collections.splice(i, 1); if (await save("collections")) route() }
+async function delCol(i) { if (!confirm("এই কালেকশন ডিলিট করবেন? প্রোডাক্টগুলো দোকানে থেকে যাবে।")) return; DB.collections.splice(i, 1); if (await save("collections")) route() }
 
 /* ---------- reviews ---------- */
 async function Reviews(V) {
@@ -189,7 +189,7 @@ function editRev(i) {
   modal(`<div class="mh"><h3>${i > -1 ? "Edit" : "Add"} review</h3><button class="ic" onclick="closeModal()">✕</button></div><form class="mb form" id="rf"><div class="row r2"><div class="fld"><label>Customer name & area</label><input name="name" required value="${esc(r.name)}" placeholder="e.g. Nusrat, Bashundhara"></div><div class="fld"><label>Product / note</label><input name="pet" value="${esc(r.pet || "")}" placeholder="e.g. Christmas Tree"></div></div><div class="fld"><label>Review</label><textarea name="text" required>${esc(r.text)}</textarea></div><div class="row r2"><div class="fld"><label>Rating</label><select name="stars">${[5, 4, 3, 2, 1].map(n => `<option ${n === r.stars ? "selected" : ""}>${n}</option>`).join("")}</select></div><div class="fld"><label>Visible</label><div style="padding-top:6px">${sw("on", r.on)}</div></div></div></form><div class="mf"><button class="btn w" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveRev(${i})">Save</button></div>`);
 }
 async function saveRev(i) { const F = new FormData($("#rf")); const r = { name: F.get("name").trim(), pet: F.get("pet").trim(), text: F.get("text").trim(), stars: +F.get("stars"), on: F.get("on") ? 1 : 0 }; if (!r.name || !r.text) return toast("Name and review are needed"); if (i > -1) DB.reviews[i] = r; else DB.reviews.unshift(r); if (await save("reviews")) { closeModal(); route() } }
-async function delRev(i) { if (!confirm("Delete review?")) return; DB.reviews.splice(i, 1); if (await save("reviews")) route() }
+async function delRev(i) { if (!confirm("এই রিভিউ ডিলিট করবেন?")) return; DB.reviews.splice(i, 1); if (await save("reviews")) route() }
 
 /* ---------- hero banners ---------- */
 async function Banners(V) {
@@ -202,7 +202,7 @@ function editBan(i) {
   modal(`<div class="mh"><h3>${i > -1 ? "Edit" : "Add"} banner</h3><button class="ic" onclick="closeModal()">✕</button></div><form class="mb form" id="bf"><div class="fld"><label>Banner image *</label><div class="row r2"><input type="file" accept="image/*" onchange="upFile(this.files[0]).then(p=>{if(p){this.form.img.value=p;$('#bpv').src=imgSrc(p)}})"><input name="img" value="${esc(b.img)}" placeholder="or image link https://" oninput="$('#bpv').src=imgSrc(this.value)"></div><img id="bpv" src="${esc(imgSrc(b.img))}" style="width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:12px;background:#f3eefa;margin-top:8px" alt=""></div><div class="row r2"><div class="fld"><label>Title (for you)</label><input name="title" value="${esc(b.title)}"></div><div class="fld"><label>Link when clicked</label><input name="link" value="${esc(b.link)}" placeholder="#cat-food or https://…"></div></div><div class="fld"><label>Visible</label>${sw("on", b.on)}</div></form><div class="mf"><button class="btn w" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveBan(${i})">Save</button></div>`);
 }
 async function saveBan(i) { const F = new FormData($("#bf")); const b = { img: F.get("img").trim(), title: F.get("title").trim(), link: F.get("link").trim(), on: F.get("on") ? 1 : 0 }; if (!b.img) return toast("Add an image"); if (i > -1) DB.banners[i] = b; else DB.banners.push(b); if (await save("banners")) { closeModal(); route() } }
-async function delBan(i) { if (!confirm("Delete banner?")) return; DB.banners.splice(i, 1); if (await save("banners")) route() }
+async function delBan(i) { if (!confirm("এই ব্যানার ছবি ডিলিট করবেন?")) return; DB.banners.splice(i, 1); if (await save("banners")) route() }
 async function moveBan(i, d) { const B = DB.banners, k = i + d; if (k < 0 || k >= B.length) return;[B[i], B[k]] = [B[k], B[i]]; if (await save("banners")) route() }
 
 /* ---------- homepage CMS ---------- */
@@ -247,7 +247,7 @@ function editUser(u) {
   modal(`<div class="mh"><h3>${e ? "Edit admin" : "Add admin"}</h3><button class="ic" onclick="closeModal()">✕</button></div><form class="mb form" id="uf"><div class="row r2"><div class="fld"><label>Name</label><input name="name" value="${esc(u.name)}"></div><div class="fld"><label>Username</label><input name="u" required value="${esc(u.u)}" ${e ? "readonly" : ""} pattern="[a-z0-9_.]{3,30}"></div></div><div class="row r3"><div class="fld"><label>Role</label><select name="role" ${u.u === ME.u ? "disabled" : ""}>${Object.keys(ROLE_NAME).map(r => `<option value="${r}" ${r === u.role ? "selected" : ""}>${ROLE_NAME[r]}</option>`).join("")}</select></div><div class="fld"><label>${e ? "New password <i>(empty = no change)</i>" : "Password (8+)"}</label><input name="pass" type="password" autocomplete="new-password" ${e ? "" : "required minlength=8"}></div><div class="fld"><label>Active</label><div style="padding-top:6px">${sw("on", u.on)}</div></div></div></form><div class="mf"><button class="btn w" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveUser()">Save</button></div>`);
 }
 async function saveUser() { const F = new FormData($("#uf")); const j = await api("user_save", { u: F.get("u"), name: F.get("name"), role: F.get("role") || ME.role, pass: F.get("pass"), on: !!F.get("on") }); if (j.error) return toast(j.error); toast("Admin saved ✓"); closeModal(); route() }
-async function delUser(u) { if (!confirm("Remove admin " + u + "?")) return; const j = await api("user_del", { u }); if (j.error) return toast(j.error); route() }
+async function delUser(u) { if (!confirm("Admin " + u + " সরিয়ে দেবেন?")) return; const j = await api("user_del", { u }); if (j.error) return toast(j.error); route() }
 
 /* ---------- site settings ---------- */
 async function Settings(V, tab = "store") {
