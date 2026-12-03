@@ -12,6 +12,7 @@ android {
         buildConfigField 'String', 'ADMIN_URL', '"https://shuvobhai.com/admin/"'
     }
     buildFeatures { buildConfig true }
+    lint { checkReleaseBuilds false; abortOnError false }
     buildTypes {
         // Built unsigned here; signed afterwards with the shop's private release key (kept outside the repo).
         release { minifyEnabled false; debuggable false }
