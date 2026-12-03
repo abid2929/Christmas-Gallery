@@ -134,8 +134,16 @@ const SETTINGS = [["store", "General Store", "store"], ["delivery", "Delivery & 
 function drawNav() {
   const pend = (DB.orders || []).filter(o => o.status === "pending").length;
   const route = location.hash.slice(1) || "dashboard";
-  let h = NAV.filter(n => can(n[3])).map(n => `<a class="nv${route.split("/")[0] === n[0] || (n[0] === "products" && route.startsWith("product")) ? " on" : ""}" href="#${n[0]}">${ic(n[2])}${n[1]}${n[0] === "orders" && pend ? `<span class="bd">${pend}</span>` : ""}${n[0] === "courier" ? '<span class="live">LIVE</span>' : ""}</a>`).join("");
-  if (can("settings") || true) {
+  /* CG_SIMPLE_NAV */
+  const MAIN = ["dashboard", "products", "categories", "orders", "banners", "cms", "reviews"];
+  const navA = n => `<a class="nv${route.split("/")[0] === n[0] || (n[0] === "products" && route.startsWith("product")) ? " on" : ""}" href="#${n[0]}">${ic(n[2])}${n[1]}${n[0] === "orders" && pend ? `<span class="bd">${pend}</span>` : ""}</a>`;
+  const MAINSET = ["store", "delivery", "payment", "security"];
+  let h = NAV.filter(n => MAIN.includes(n[0]) && can(n[3])).sort((a, b) => MAIN.indexOf(a[0]) - MAIN.indexOf(b[0])).map(navA).join("");
+  h += SETTINGS.filter(s => MAINSET.includes(s[0]) && (s[0] === "security" || can("settings"))).map(s => `<a class="nv${route === "settings/" + s[0] ? " on" : ""}" href="#settings/${s[0]}">${ic(s[2])}${s[1]}</a>`).join("");
+  const moreOn = NAV.some(n => !MAIN.includes(n[0]) && route.split("/")[0] === n[0]) || (route.startsWith("settings/") && !MAINSET.includes(route.slice(9)));
+  h += `<div class="grp${moreOn ? " open" : ""}"><button class="nv${moreOn ? " on" : ""}" onclick="this.parentNode.classList.toggle('open')">${ic("gear")}More options<span class="chev">${ic("down", "width:15px;height:15px")}</span></button><div class="sub">${NAV.filter(n => !MAIN.includes(n[0]) && can(n[3])).map(navA).join("")}${SETTINGS.filter(s => !MAINSET.includes(s[0]) && can("settings")).map(s => `<a class="nv${route === "settings/" + s[0] ? " on" : ""}" href="#settings/${s[0]}">${ic(s[2], "width:16px;height:16px")}${s[1]}</a>`).join("")}</div></div>`;
+  if (false) h = NAV.filter(n => can(n[3])).map(n => `<a class="nv${route.split("/")[0] === n[0] || (n[0] === "products" && route.startsWith("product")) ? " on" : ""}" href="#${n[0]}">${ic(n[2])}${n[1]}${n[0] === "orders" && pend ? `<span class="bd">${pend}</span>` : ""}${n[0] === "courier" ? '<span class="live">LIVE</span>' : ""}</a>`).join("");
+  if (false) {
     const open = route.startsWith("settings");
     h += `<div class="grp${open ? " open" : ""}"><button class="nv${open ? " on" : ""}" onclick="this.parentNode.classList.toggle('open')">${ic("gear")}Site Settings<span class="chev">${ic("down", "width:15px;height:15px")}</span></button><div class="sub">${SETTINGS.filter(s => s[0] === "security" || can("settings")).map(s => `<a class="nv${route === "settings/" + s[0] ? " on" : ""}" href="#settings/${s[0]}">${ic(s[2], "width:16px;height:16px")}${s[1]}${s[0] === "pixel" ? '<span class="live" style="background:#14532d">CAPI</span>' : ""}</a>`).join("")}</div></div>`;
   }

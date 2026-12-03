@@ -1,6 +1,6 @@
 /* Christmas Gallery admin: Bangla language layer. Default is Bangla; the EN button in the top bar switches to English. */
 const PV_LANG = (() => { try { return localStorage.getItem("pv_lang") || "bn" } catch (e) { return "bn" } })();
-const BN = {
+const BN = {"More options":"আরও অপশন",
 "\"Cat food tab\" categories show as tabs inside Cat Food; others get their own section.":"\"ক্যাট ফুড ট্যাব\" ক্যাটাগরি Cat Food এর ভেতরে ট্যাব হিসেবে দেখায়; বাকিগুলো হোমপেজে আলাদা সেকশন পায়।",
 "#cat-food or https://…":"#cat-food অথবা https://…",
 "(0 = never)":"(০ = কখনো না)","(change only if Steadfast tells you)":"(Steadfast না বললে বদলাবেন না)",
@@ -43,7 +43,7 @@ const BN = {
 "Give staff their own login with limited access":"স্টাফদের আলাদা লগইন দিন, সীমিত অ্যাক্সেস সহ","Google Analytics 4 ID":"Google Analytics 4 আইডি","Google Gemini API key":"Google Gemini API কী","Google Map link":"Google ম্যাপ লিংক",
 "Google SEO & meta tags":"Google SEO ও মেটা ট্যাগ","Google SEO Meta":"Google SEO মেটা","Google Search Console verification code":"Google Search Console ভেরিফিকেশন কোড",
 "Hand-picked groups (Best Sellers, Eid Offer, Kitten Corner…) that show as their own section on the homepage":"বাছাই করা প্রোডাক্টের গ্রুপ (বেস্ট সেলার, ঈদ অফার, কিটেন কর্নার…), হোমপেজে আলাদা সেকশন হিসেবে দেখায়",
-"Hero banners":"হিরো ব্যানার","Hero Banners":"হিরো ব্যানার","Hidden":"লুকানো","Hide from website":"ওয়েবসাইট থেকে লুকান","Homepage CMS":"হোমপেজ CMS","Homepage content":"হোমপেজের কনটেন্ট",
+"Hero banners":"হিরো ব্যানার","Hero Banners":"হিরো ব্যানার","Hidden":"লুকানো","Hide from website":"ওয়েবসাইট থেকে লুকান","Homepage CMS":"হোমপেজের লেখা","Homepage content":"হোমপেজের কনটেন্ট",
 "Ideas to sell more cat litter this month":"এই মাসে বেশি ক্যাট লিটার বিক্রির আইডিয়া","Image":"ছবি","Image 1 required · unlimited gallery":"১ম ছবি লাগবেই · যত খুশি ছবি","In stock":"স্টকে আছে",
 "Ingredients, feeding guide, size, age, how to use…":"উপাদান, খাওয়ানোর নিয়ম, সাইজ, বয়স, ব্যবহারবিধি…","Inside Dhaka (৳)":"ঢাকার ভেতরে (৳)","Instructions for mobile payment":"মোবাইল পেমেন্টের নির্দেশনা","Internal note":"ভেতরের নোট",
 "Inventory & Stock":"ইনভেন্টরি ও স্টক","Inventory & stock":"ইনভেন্টরি ও স্টক","Invoice":"ইনভয়েস","LIVE":"লাইভ","Label under name":"নামের নিচের লেবেল",
