@@ -1,0 +1,27 @@
+name: Admin app (APK)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app/android/**', '.github/workflows/admin-apk.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Build APK
+        run: gradle -p app/android assembleRelease --no-daemon
+      - name: Publish APK as a release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp app/android/app/build/outputs/apk/release/app-release.apk christmas-gallery-admin.apk
+          gh release view admin-app >/dev/null 2>&1 || gh release create admin-app --title "Christmas Gallery Admin app" --notes "Android app for the shop admin panel (shuvobhai.com/admin)."
+          gh release upload admin-app christmas-gallery-admin.apk --clobber
+      - uses: actions/upload-artifact@v4
+        with: { name: christmas-gallery-admin-apk, path: christmas-gallery-admin.apk }

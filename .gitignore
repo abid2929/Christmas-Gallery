@@ -3,3 +3,6 @@ data/private/.lock-*
 data/*.tmp*
 img/p/up-*
 .DS_Store
+app/android/.gradle/
+app/android/build/
+app/android/app/build/

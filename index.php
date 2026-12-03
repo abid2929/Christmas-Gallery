@@ -6,7 +6,7 @@ function bn_num($n): string { return strtr((string)$n, ['0'=>'০','1'=>'১','2
 function img_url(string $p): string { if ($p === '' || preg_match('~^(https?:|data:)~', $p)) return $p; return 'img/' . preg_replace('~^img/~', '', $p); }
 function thumb_path(string $p): string { $u = img_url($p); if (preg_match('~^img/(.+)\.webp$~', $u, $m) && is_file(__DIR__ . '/img/' . $m[1] . '-s.webp')) return 'img/' . $m[1] . '-s.webp'; return $u; }
 function csv_list($s): array { return array_values(array_filter(array_map('trim', explode(',', (string)$s)), 'strlen')); }
-$site = pv_read('site'); $st = $site['store'] ?? []; $cms = $site['cms'] ?? []; $dl = $site['delivery'] ?? []; $pm = $site['payment'] ?? []; $seo = $site['seo'] ?? [];
+$site = pv_read('site'); $st = $site['store'] ?? []; $cms = $site['cms'] ?? []; $dl = $site['delivery'] ?? []; $pm = $site['payment'] ?? []; $seo = $site['seo'] ?? []; $TXO = []; foreach ((array)($site['tx'] ?? []) as $k => $o) if (is_array($o)) $TXO[(string)$k] = ['b' => trim((string)($o['b'] ?? '')), 'e' => trim((string)($o['e'] ?? ''))]; $GLOBALS['TXO'] = $TXO;
 $store = $st['name'] ?? 'Christmas Gallery';
 $phone = $st['phone'] ?? '01353-119498';
 $wa = preg_replace('/\D/', '', (string)($st['whatsapp'] ?? '')) ?: '88' . preg_replace('/\D/', '', $phone);
@@ -43,7 +43,7 @@ foreach (pv_read('products') as $k => $items) {
             'img' => $img, 'th' => thumb_path($img), 'gal' => array_column($gal, 's'), 'galc' => $gal,
             'price' => (int)($x['p'] ?? 0), 'old' => (int)($x['o'] ?? 0), 'badge' => '', 'size' => (string)($x['t'] ?? ''), 'cls' => '',
             'stock' => ($qty === null || $qty > 0) ? 1 : 0, 'qty' => $qty, 'cat' => (string)$k,
-            'ft' => (int)!empty($x['ft']), 'fl' => (int)!empty($x['fs']), 'nw' => (int)!empty($x['nw']), 'bs' => (int)!empty($x['bs']), 'sold' => 0,
+            'ft' => (int)!empty($x['ft']), 'fl' => (int)!empty($x['fs']), 'nw' => (int)!empty($x['nw']), 'bs' => (int)!empty($x['bs']), 'fd' => (int)!empty($x['fd']), 'hl' => array_values(array_filter(array_map('trim', is_array($x['hl'] ?? null) ? $x['hl'] : explode(',', (string)($x['hl'] ?? ''))))), 'sold' => 0,
             'sizes' => csv_list($x['sz'] ?? ''), 'colors' => csv_list($x['cl'] ?? ''),
             'rating' => $r ? round(array_sum(array_column($r, 'r')) / count($r), 1) : 0, 'rc' => count($r), 'rv' => array_slice($r, 0, 20),
         ];
@@ -68,7 +68,7 @@ $json = json_encode([
     'items' => array_values(array_filter($list, fn($p) => $p['type'] === 'item')),
     'trees' => array_values(array_filter($list, fn($p) => $p['type'] === 'tree')),
     'cats' => array_map(fn($c) => ['id' => $c['id'], 'name' => $c['name'], 'img' => img_url($c['img'])], $cats),
-    'wa' => $wa, 'tel' => $tel, 'dd' => $dd, 'do' => $do, 'free' => $free, 'pay' => $pay, 'pixel' => $pixel !== '',
+    'tx' => (object)$TXO, 'wa' => $wa, 'tel' => $tel, 'dd' => $dd, 'do' => $do, 'free' => $free, 'pay' => $pay, 'pixel' => $pixel !== '',
 ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS);
 
 $EN = [
@@ -77,11 +77,11 @@ $EN = [
     'cms_trees_title' => 'Christmas Trees', 'cms_trees_sub' => 'Pick the size that fits your room',
     'cms_count_title' => 'Time left until Christmas', 'cms_count_text' => 'Order your decorations before the stock runs out.',
     'cms_contact_title' => 'For any question or order', 'cms_contact_text' => 'Message or call us to know price, stock or delivery.',
-    'cms_footer' => 'Christmas balls, tree star, Santa doll, lights, wreath and Christmas trees, all in one place.',
+    'cms_footer' => 'Everything to decorate your home, church and office this Christmas: trees, balls, stars, Santa, lights, wreaths and gifts. Cash on delivery all over Bangladesh.',
     'cms_hero_caption' => 'Every Christmas decoration in one place', 'delivery_time' => 'Dhaka 1-2 days, outside Dhaka 2-4 days',
 ];
-function bi(string $bn, string $en, string $tag = 'span', string $attr = ''): string { return "<$tag$attr data-en=\"" . h($en) . '">' . h($bn) . "</$tag>"; }
-$T = function (string $k, string $tag = 'span', string $attr = '') use ($S, $EN) { $bn = $S($k); if ($bn === '') return ''; return bi($bn, $EN[$k] ?? $bn, $tag, $attr); };
+function bi(string $bn, string $en, string $tag = 'span', string $attr = ''): string { global $TXO; if (isset($TXO[$bn])) { $o = $TXO[$bn]; $en = ($o['e'] ?? '') ?: $en; $bn = ($o['b'] ?? '') ?: $bn; } return "<$tag$attr data-en=\"" . h($en) . '">' . h($bn) . "</$tag>"; }
+$T = function (string $k, string $tag = 'span', string $attr = '') use ($S, $EN, $cms) { $bn = $S($k); if ($bn === '') return ''; $en = trim((string)($cms['en'][$k] ?? '')) ?: ($EN[$k] ?? $bn); return "<$tag$attr data-en=\"" . h($en) . '">' . h($bn) . "</$tag>"; };
 $seoTitle = ($seo['title'] ?? '') ?: $store; $seoDesc = (string)($seo['desc'] ?? '');
 $base = defined('CG_BASE') ? CG_BASE : (((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ? 'https://' : 'http://') . preg_replace('/[^a-z0-9.\-:]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/') . '/';
 ?><!doctype html>
@@ -89,10 +89,13 @@ $base = defined('CG_BASE') ? CG_BASE : (((!empty($_SERVER['HTTPS']) && $_SERVER[
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<?php $ldOffers = []; foreach ($list as $q) { if (count($ldOffers) >= 30) break; $o = ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Product', 'name' => $q['name'], 'image' => (preg_match('#^https?:#', $q['img']) ? $q['img'] : $base . ltrim($q['img'], './')), 'description' => $q['desc_en'] ?: $q['desc'], 'sku' => 'CG-' . preg_replace('/^cg/', '', $q['id'])]]; if ($q['price'] > 0) { $o['price'] = $q['price']; $o['priceCurrency'] = 'BDT'; } $ldOffers[] = $o; } ?>
 <title><?= h($seoTitle) ?></title>
 <meta name="description" content="<?= h($seoDesc) ?>">
 <?php if (!empty($seo['keys'])): ?><meta name="keywords" content="<?= h($seo['keys']) ?>"><?php endif; ?><?php if (!empty($seo['gsv'])): ?><meta name="google-site-verification" content="<?= h(preg_replace('/[^A-Za-z0-9_\-]/', '', (string)$seo['gsv'])) ?>"><?php endif; ?>
 <meta property="og:type" content="website">
+<meta property="og:locale" content="bn_BD"><meta property="og:locale:alternate" content="en_US"><meta property="og:site_name" content="<?= h($store) ?>"><meta property="og:url" content="<?= h($base) ?>">
+<meta name="geo.region" content="BD"><meta name="geo.placename" content="Dhaka, Bangladesh"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="<?= h($seoTitle) ?>">
 <meta property="og:description" content="<?= h($seoDesc) ?>">
 <meta property="og:image" content="<?= h($base . 'img/share.jpg') ?>">
@@ -110,7 +113,7 @@ $base = defined('CG_BASE') ? CG_BASE : (((!empty($_SERVER['HTTPS']) && $_SERVER[
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@500;600;700&display=swap"></noscript>
-<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'Store', 'name' => $store, 'telephone' => $tel, 'description' => $seoDesc, 'url' => $base, 'logo' => $base . 'img/icon-512.png', 'image' => $base . 'img/share.jpg'] + ($addr ? ['address' => $addr] : []), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'Store', 'name' => $store, 'telephone' => $tel, 'description' => $seoDesc, 'url' => $base, 'logo' => $base . 'img/icon-512.png', 'image' => $base . 'img/share.jpg', 'areaServed' => ['@type' => 'Country', 'name' => 'Bangladesh'], 'currenciesAccepted' => 'BDT', 'paymentAccepted' => 'Cash on Delivery', 'keywords' => 'Christmas decoration Bangladesh, Christmas tree, বড়দিন', 'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'BD', 'addressLocality' => 'Dhaka'] + ($addr ? ['streetAddress' => $addr] : []), 'sameAs' => array_values(array_filter([$fb])), 'makesOffer' => $ldOffers], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
 <?php if ($pixel && !defined('CG_DEMO')): ?>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','<?= $pixel ?>');fbq('track','PageView');</script>
@@ -840,6 +843,19 @@ body.r-shop #products{padding-top:22px!important}
 .pcode b{color:var(--em2);font-family:"Poppins",sans-serif;font-weight:600;background:#f6ecdc;border:1px solid #ecdcc8;border-radius:8px;padding:2px 9px;margin-left:4px}
 /* size tag moved bottom-left so the ♡ button never covers it */
 .card .img .size{top:auto!important;right:auto!important;left:10px;bottom:10px;background:rgba(58,6,16,.82);color:#f3d58a;backdrop-filter:blur(4px)}
+
+/* logo mark (Dec 3) */
+.brand{gap:10px}.brand .lm{height:46px;width:auto;flex:none;filter:drop-shadow(0 2px 3px rgba(110,15,31,.18))}
+@media (max-width:520px){.brand .lm{height:36px}.brand{gap:8px}}
+
+/* speed: skip rendering off-screen parts until needed (Dec 3) */
+#reviews,#how,#contact,footer,section.count{content-visibility:auto;contain-intrinsic-height:auto 600px}
+#pgrid .card,#tgrid .card,.trees .card{content-visibility:auto;contain-intrinsic-height:auto 360px}
+
+/* highlight badges (Dec 3) */
+.badges{gap:5px}.badge.fd{background:#1f7a46;color:#fff}.badge.hl{background:#c9a24b;color:#2b1a08}
+.hlrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.hlc{display:inline-flex;align-items:center;gap:6px;background:#fbf3e2;border:1px solid #ead7a8;color:#6b4a12;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}.hlc.fd{background:#e9f6ee;border-color:#b9e0c7;color:#1f6b3f}
+@media (max-width:520px){.badge{font-size:10px;padding:3px 8px;letter-spacing:.3px}}
 </style>
 </head>
 <body>
@@ -849,6 +865,8 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 <header>
  <div class="wrap nav">
   <a class="brand" href="#top">
+   <svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80"><defs><linearGradient id="cgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d68f"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs><path fill="url(#cgg)" d="M32 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L32 16.3l-5 2.8 1.2-5.5-4.2-3.8 5.6-.6z"/><path fill="url(#cgg)" d="M32 20L18 38h7L13 53h8L6 70h52L43 53h8L39 38h7z"/><rect x="28" y="70" width="8" height="8" rx="1.5" fill="#b8892f"/><circle cx="27" cy="45" r="2.2" fill="#a01a2e"/><circle cx="38" cy="58" r="2.2" fill="#a01a2e"/><circle cx="24" cy="63" r="2.2" fill="#fff"/><circle cx="35" cy="33" r="1.8" fill="#fff"/></svg>
+
    <span><b><?= h($store) ?></b><small><?= $T('store_tagline') ?></small></span>
   </a>
   <nav class="menu" id="menu">
@@ -1041,7 +1059,7 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
  </div>
  <form class="dstep f" id="st-form" hidden style="flex:1;overflow:auto" novalidate>
   <div class="dbody" style="overflow:visible">
-   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input class="hp" name="cg_trap_x7" tabindex="-1" autocomplete="off" aria-hidden="true">
    <label for="f-name"><?= bi('আপনার নাম *', 'Your name *') ?></label><input id="f-name" name="cname" required maxlength="80" autocomplete="name">
    <label for="f-phone"><?= bi('মোবাইল নম্বর *', 'Mobile number *') ?></label><input id="f-phone" name="phone" required inputmode="tel" maxlength="16" placeholder="01XXXXXXXXX" autocomplete="tel">
    <label for="f-addr"><?= bi('পুরো ঠিকানা *', 'Full address *') ?></label><textarea id="f-addr" name="address" required rows="3" maxlength="400" placeholder="বাসা, রোড, এলাকা, থানা, জেলা" data-en-ph="House, road, area, thana, district"></textarea>
@@ -1076,7 +1094,7 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 <div class="modal" id="rmodal"><div class="mbox mform" role="dialog" aria-modal="true" aria-label="Review"><button class="x" data-rclose aria-label="Close">×</button>
  <form class="mt f" id="rform" novalidate>
   <?= bi('রিভিউ লিখুন', 'Write a review', 'h3') ?>
-  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input class="hp" name="cg_trap_x7" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label for="r-p"><?= bi('কোন প্রোডাক্ট', 'Which product') ?></label><select id="r-p" name="pid"></select>
   <label><?= bi('রেটিং', 'Rating') ?></label>
   <div class="rate"><?php for ($i = 5; $i >= 1; $i--): ?><input type="radio" name="rating" id="rt<?= $i ?>" value="<?= $i ?>" <?= $i === 5 ? 'checked' : '' ?>><label for="rt<?= $i ?>" title="<?= $i ?>">★</label><?php endfor; ?></div>
@@ -1093,7 +1111,7 @@ var WA = CFG.wa, PRODUCTS = CFG.items, TREES = CFG.trees, ALL = {};
 PRODUCTS.concat(TREES).forEach(function(p){ALL[p.id]=p});
 var LANG='bn';try{LANG=localStorage.getItem('cg_lang')||'bn'}catch(e){}
 var qm=/[?&]lang=(en|bn)/.exec(location.search);if(qm)LANG=qm[1];
-function L(b,e){return LANG==='en'?e:b}
+function L(b,e){var o=CFG.tx&&CFG.tx[b];if(o){e=o.e||e;b=o.b||b}return LANG==='en'?e:b}
 var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})};
 function num(n){return LANG==='en'?String(n):bn(n)}
 function tk(n){return '৳ '+num(Number(n).toLocaleString('en-IN'))}
@@ -1116,13 +1134,13 @@ function pcode(p){return 'CG-'+String(p.id).replace(/^cg/i,'').toUpperCase()}
 function absu(u){try{return new URL(u,location.href).href}catch(e){return u}}
 function plink(p){return absu('#product/'+p.id).replace(/#.*#/,'#')}
 function waLink(p,q,s,c){var t="Hello! 🎄 Christmas Gallery theke ei product ta nite chai:\n\n"+"🛍️ "+p.name+(p.size?" ("+p.size+")":"")+"\n🔖 Code: "+pcode(p)+(s?"\nSize: "+s:"")+(c?"\nColor: "+c:"")+"\nQuantity: "+q+(p.price?"\nPrice: "+p.price+" tk":"\nDam ta janaben please")+"\n📷 Photo: "+absu(String(p.img).replace(/\.webp$/i,'.jpg'))+"\n🔗 Link: "+plink(p)+"\n\nAmar naam:\nPhone:\nAddress:";return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
-function badges(p,tree){var o=off(p),b='';
- if(o)b='<span class="badge off">-'+num(o)+'%</span>';
- else if(p.fl)b='<span class="badge">'+L('ফ্ল্যাশ সেল','Flash sale')+'</span>';
- else if(p.nw)b='<span class="badge nw">New</span>';
- else if(p.bs)b='<span class="badge bs">Best Seller</span>';
- else if(p.badge)b='<span class="badge'+(tree?' g':'')+'">'+esc(p.badge)+'</span>';
+function badges(p,tree){var o=off(p),b='',n=0;
+ if(o){b+='<span class="badge off">-'+num(o)+'%</span>';n++}
+ if(p.fd){b+='<span class="badge fd">'+L('ফ্রি ডেলিভারি','Free delivery')+'</span>';n++}
+ (p.hl||[]).forEach(function(t){if(n<3){b+='<span class="badge hl">'+esc(t)+'</span>';n++}});
+ if(!n){if(p.fl)b='<span class="badge">'+L('ফ্ল্যাশ সেল','Flash sale')+'</span>';else if(p.nw)b='<span class="badge nw">New</span>';else if(p.bs)b='<span class="badge bs">Best Seller</span>';else if(p.badge)b='<span class="badge'+(tree?' g':'')+'">'+esc(p.badge)+'</span>'}
  return b?'<div class="badges">'+b+'</div>':''}
+function hlRow(p){var h=[];if(p.fd)h.push('<span class="hlc fd">🚚 '+L('এই প্রোডাক্টে ডেলিভারি চার্জ ফ্রি','Free delivery on this product')+'</span>');(p.hl||[]).forEach(function(t){h.push('<span class="hlc">✦ '+esc(t)+'</span>')});return h.length?'<div class="hlrow">'+h.join('')+'</div>':''}
 function lowq(p){return p.stock&&p.qty!==null&&p.qty<10?'<span class="lowq">'+L('মাত্র '+num(p.qty)+'টি বাকি','Only '+p.qty+' left')+'</span>':''}
 function buyBtns(p){
  var w='<a class="btn btn-wa btn-sq" target="_blank" rel="noopener" href="'+waLink(p,1)+'" aria-label="WhatsApp">'+WAIC+'</a>';
@@ -1204,7 +1222,7 @@ function addCart(id,q,s,c){var p=ALL[id];s=s||'';c=c||'';var it=CART.find(functi
  if(it)it.qty=Math.min(maxQ(p),it.qty+q);else CART.push({id:String(id),qty:Math.min(maxQ(p),q),s:s,c:c});save();toast(L('কার্টে যোগ হয়েছে ✓','Added to cart ✓'));
  px('AddToCart',{content_ids:[String(id)],content_name:p.name,content_type:'product',value:p.price*q,currency:'BDT'})}
 function sub(){return CART.reduce(function(s,c){return s+ALL[c.id].price*c.qty},0)}
-function delivery(){var s=sub();if(CFG.free>0&&s>=CFG.free)return 0;return area()==='outside'?CFG.do:CFG.dd}
+function delivery(){var s=sub();if(CFG.free>0&&s>=CFG.free)return 0;if(CART.some(function(c){return ALL[c.id]&&ALL[c.id].fd}))return 0;return area()==='outside'?CFG.do:CFG.dd}
 function tabOn(k){document.querySelectorAll('.tabbar [data-tab]').forEach(function(a){a.classList.toggle('on',a.dataset.tab===k)})}
 function renderCart(){renderWishN();
  var n=CART.reduce(function(s,c){return s+c.qty},0);
@@ -1245,7 +1263,7 @@ function showProduct(id){var p=ALL[id];if(!p)return false;MP={p:p,s:p.sizes[0]||
 function renderModal(){if(!MP)return;var p=MP.p,o=off(p),mt=document.getElementById('pt');
  var h=(p.size?'<span class="ptag">'+esc(p.size)+'</span>':'')+'<h1 class="pvh">'+esc(p.name)+'</h1>'+'<div class="pcode">'+L('প্রোডাক্ট কোড','Product code')+': <b>'+pcode(p)+'</b></div>'+
   (p.rc?'<div class="rc">'+stars(p.rating)+' '+num(p.rating)+' ('+L(num(p.rc)+'টি রিভিউ',p.rc+' reviews')+')</div>':'')+
-  '<div>'+priceHTML(p)+(o?' <span class="badge off" style="position:static;display:inline-block;margin-left:6px">-'+num(o)+'%</span>':'')+'</div>'+lowq(p)+
+  '<div>'+priceHTML(p)+(o?' <span class="badge off" style="position:static;display:inline-block;margin-left:6px">-'+num(o)+'%</span>':'')+'</div>'+hlRow(p)+lowq(p)+
   '<p style="color:var(--muted)">'+esc(desc(p))+'</p>';
  if(p.sizes.length)h+='<div class="ml">'+L('সাইজ','Size')+'</div><div class="pick">'+p.sizes.map(function(s){return '<button data-ps="'+esc(s)+'" class="'+(s===MP.s?'on':'')+'">'+esc(s)+'</button>'}).join('')+'</div>';
  if(p.colors.length)h+='<div class="ml">'+L('কালার','Colour')+'</div><div class="pick">'+p.colors.map(function(c){return '<button data-pc="'+esc(c)+'" class="'+(c===MP.c?'on':'')+'">'+esc(c)+'</button>'}).join('')+'</div>';
@@ -1262,7 +1280,7 @@ function openReview(pid){var s=document.getElementById('r-p');s.innerHTML=PRODUC
  document.getElementById('rerr').textContent='';closeModal();document.getElementById('rmodal').classList.add('open')}
 document.getElementById('rform').addEventListener('submit',function(e){e.preventDefault();var f=e.target,er=document.getElementById('rerr'),b=f.querySelector('button[type=submit]');
  if(!f.rname.value.trim()||!f.body.value.trim()){er.textContent=L('নাম আর মতামত লিখুন','Please write your name and review');return}
- var rp=ALL[f.pid.value];var d={pid:f.pid.value,product:rp?rp.name:'',name:f.rname.value,phone:en2(f.rphone.value),rating:+(f.querySelector('input[name=rating]:checked')||{value:5}).value,body:f.body.value,website:f.website.value};
+ var rp=ALL[f.pid.value];var d={pid:f.pid.value,product:rp?rp.name:'',name:f.rname.value,phone:en2(f.rphone.value),rating:+(f.querySelector('input[name=rating]:checked')||{value:5}).value,body:f.body.value,hp:f.cg_trap_x7.value};
  b.disabled=true;
  (STATIC?Promise.resolve(waReview(d)):DEMO?Promise.resolve({ok:true}):fetch('shop-api.php?a=review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}))
  .then(function(r){if(!r.ok)throw new Error(r.error||r.msg);f.reset();document.getElementById('rmodal').classList.remove('open');toast(L('ধন্যবাদ! যাচাইয়ের পর রিভিউ সাইটে দেখাবে','Thank you! Your review will show after a check'))})
@@ -1311,7 +1329,7 @@ document.getElementById('st-form').addEventListener('submit',function(e){
  var pay=payv();if(pay!=='cod'&&f.trx.value.trim().length<6){er.textContent=L('Transaction ID লিখুন','Please write the Transaction ID');f.trx.focus();return}
  var old=btn.innerHTML;btn.disabled=true;btn.textContent=L('পাঠানো হচ্ছে...','Sending...');
  var lines=CART.map(function(c){var p=ALL[c.id];return {id:p.id,name:p.name,size:p.size,v:[c.s,c.c].filter(Boolean).join(' / '),price:p.price,qty:c.qty}});
- var payload={name:f.cname.value,phone:ph,address:f.address.value,area:area()==='outside'?'out':'in',note:f.note.value,website:f.website.value,pay:pay,trx:f.trx.value,items:lines.map(function(i){return {id:i.id,q:i.qty,v:i.v}})};
+ var payload={name:f.cname.value,phone:ph,address:f.address.value,area:area()==='outside'?'out':'in',note:f.note.value,hp:f.cg_trap_x7.value,pay:pay,trx:f.trx.value,items:lines.map(function(i){return {id:i.id,q:i.qty,v:i.v}})};
  (STATIC?Promise.resolve({ok:1,no:'',total:sub()+delivery(),ship:delivery(),wa:1}):DEMO?demoOrder(payload):fetch('shop-api.php?a=order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json()}))
  .then(function(r){
   if(!r.ok)throw new Error(r.error||'error');

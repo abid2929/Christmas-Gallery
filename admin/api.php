@@ -73,13 +73,14 @@ if ($a === 'put') {
     foreach ($d as $k => $list) { if (!preg_match('/^[a-z0-9]{2,20}$/', (string)$k) || !is_array($list)) continue; $clean[$k] = [];
       foreach ($list as $x) { if (!is_array($x) || clean_str($x['n'] ?? '') === '') continue;
         $it = ['id' => preg_replace('/[^a-z0-9\-]/i', '', (string)($x['id'] ?? '')) ?: 'p' . bin2hex(random_bytes(4)), 'n' => clean_str($x['n'], 160), 'b' => clean_str($x['b'] ?? '', 60)];
-        foreach (['t' => 40, 'sz' => 200, 'cl' => 200, 'sd' => 600, 'd' => 6000] as $f => $n) if (!empty($x[$f])) $it[$f] = clean_str($x[$f], $n);
+        foreach (['t' => 40, 'sz' => 200, 'cl' => 200, 'sd' => 600, 'sd_en' => 600, 'd' => 6000] as $f => $n) if (!empty($x[$f])) $it[$f] = clean_str($x[$f], $n);
         if (!empty($x['i']) && preg_match('~^[a-z0-9_\-/]+\.(jpe?g|png|webp|gif)$~i', (string)$x['i'])) $it['i'] = (string)$x['i'];
         if (!empty($x['r']) && preg_match('~^https://~', (string)$x['r'])) $it['r'] = clean_str($x['r'], 600);
         if (!empty($x['g']) && is_array($x['g'])) foreach (array_slice($x['g'], 0, 12) as $g) { $s = (string)($g['s'] ?? ''); if (preg_match('~^(https://|[a-z0-9_\-/]+\.(jpe?g|png|webp|gif)$)~i', $s)) $it['g'][] = ['s' => clean_str($s, 600), 'c' => clean_str($g['c'] ?? '', 60)]; }
         foreach (['p', 'o'] as $f) if (!empty($x[$f]) && is_numeric($x[$f])) $it[$f] = (int)$x[$f];
         if (isset($x['st']) && $x['st'] !== '' && is_numeric($x['st'])) $it['st'] = (int)$x['st'];
-        foreach (['nw', 'off', 'ft', 'fs', 'bs', 'ph'] as $f) if (!empty($x[$f])) $it[$f] = 1;
+        foreach (['nw', 'off', 'ft', 'fs', 'bs', 'ph', 'fd'] as $f) if (!empty($x[$f])) $it[$f] = 1;
+        if (!empty($x['hl']) && is_array($x['hl'])) foreach (array_slice($x['hl'], 0, 6) as $t) { $t = clean_str((string)$t, 40); if ($t !== '') $it['hl'][] = $t; }
         $clean[$k][] = $it; } }
     $d = $clean;
   }

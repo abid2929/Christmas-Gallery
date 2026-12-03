@@ -39,7 +39,7 @@ async function ProductEdit(V, id) {
   let gal = [{ s: x.i ? x.i : (x.r || ""), r: x.r || "", c: "", main: 1 }].concat((x.g || []).map(g => ({ s: g.s, c: g.c || "" })));
   const inCols = (DB.collections || []).filter(c => (c.ids || []).includes(x.id)).map(c => c.slug);
   V.innerHTML = head(isNew ? "Add new product" : "Edit product", "Details, photos, size options and price", `<a class="btn w" href="#products">← All products</a>`) + `<form class="card card-b form" id="pf" autocomplete="off">
-   <div class="row r31"><div class="fld"><label>Product title *</label><input name="n" required maxlength="160" value="${esc(x.n)}" placeholder="e.g. Golden Christmas Ball Set (12 pcs)"></div><div class="fld"><label>Brand</label><input name="b" maxlength="60" value="${esc(x.b)}" placeholder="e.g. Royal Canin"></div></div>
+   <div class="row r31"><div class="fld"><label>Product title *</label><input name="n" required maxlength="160" value="${esc(x.n)}" placeholder="e.g. Golden Christmas Ball Set (12 pcs)"></div><div class="fld"><label>Brand</label><input name="b" maxlength="60" value="${esc(x.b)}" placeholder="e.g. Christmas Gallery"></div></div>
    <div class="box"><div class="lbl" style="margin-bottom:8px">Where should this product show? *</div><div class="row r2"><div class="fld"><label>Category</label><select name="k">${cats().map(c => `<option value="${c.k}" ${c.k === k0 ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select><span class="hint">Shows on the homepage in this category.</span></div>
     <div class="fld"><label>Catalog collections <i>(optional)</i></label><div class="chips">${(DB.collections || []).map(c => `<label class="chip"><input type="checkbox" name="col" value="${esc(c.slug)}" ${inCols.includes(c.slug) ? "checked" : ""} style="width:14px;height:14px"> ${esc(c.name)}</label>`).join("") || '<span class="hint">No collections yet. Make them in Catalog Collections.</span>'}</div></div></div></div>
    <div class="row r4"><div class="fld"><label>Regular price (৳)</label><input name="reg" type="number" min="0" value="${x.o || x.p || ""}" placeholder="2200"></div><div class="fld"><label>Sale price (৳) <i>(optional)</i></label><input name="sale" type="number" min="0" value="${x.o ? x.p : ""}" placeholder="e.g. 1950 if discounted"></div><div class="fld"><label>Stock <i>(optional)</i></label><input name="st" type="number" min="0" value="${x.st ?? ""}" placeholder="e.g. 50 (empty = not tracked)"></div><div class="fld"><label>Label under name <i>(optional)</i></label><input name="t" value="${esc(x.t || "")}" placeholder="e.g. 5 ft"></div></div>
@@ -49,10 +49,15 @@ async function ProductEdit(V, id) {
    <div class="box"><div class="ph" style="margin:0 0 10px"><div><h2 style="font-size:15px">Product images & colour gallery</h2><p>First image is the main photo. Add as many as you like; tag a colour to show the right photo.</p></div><span class="tag o">Image 1 required · unlimited gallery</span></div><div id="glist" class="grid" style="gap:12px"></div><button type="button" class="add-more" style="margin-top:12px" onclick="addGal()">+ Add more image</button></div>
    <div class="aibox"><div><b>✦ AI product copywriter</b><small>Writes the short and full description from the title, brand and category in one click</small></div><button type="button" class="btn vi s" onclick="aiWrite(this)">✦ Write with AI</button></div>
    <div class="fld"><label>Short description</label><textarea name="sd" maxlength="600" style="min-height:70px" placeholder="Main benefits in one or two lines">${esc(x.sd || "")}</textarea></div>
-   <div class="fld"><label>Full description & specification</label><textarea name="d" maxlength="6000" style="min-height:150px" placeholder="Ingredients, feeding guide, size, age, how to use…">${esc(x.d || "")}</textarea></div>
+   <div class="fld"><label>Short description in English <i>(shown when a customer taps English)</i></label><textarea name="sd_en" maxlength="600" style="min-height:60px" placeholder="One or two lines in English">${esc(x.sd_en || "")}</textarea></div>
+   <div class="fld"><label>Full description & specification</label><textarea name="d" maxlength="6000" style="min-height:150px" placeholder="Size, material, what is in the box, how to use…">${esc(x.d || "")}</textarea></div>
+   <div class="box" style="background:#fffaf0"><h2 style="font-size:15px;margin:0 0 4px">Highlight badges</h2><p class="hint" style="margin:0 0 10px">Shown on the product photo and product page. Discount % shows by itself when you add a sale price.</p>
+    <label class="chk" style="margin-bottom:10px"><label><input type="checkbox" name="fd" ${x.fd ? "checked" : ""}> 🚚 Free delivery (delivery charge becomes 0 when this product is ordered)</label></label>
+    <div class="fld"><label>Other highlights <i>(separate with commas, max 3 show on the card)</i></label><input name="hl" id="hlin" value="${esc(Array.isArray(x.hl) ? x.hl.join(", ") : (x.hl || ""))}" placeholder="e.g. ১৪% ছাড়, স্টক সীমিত"></div>
+    <div class="chips" style="margin-top:6px"><span class="hint">Quick add:</span>${["১০% ছাড়", "১৪% ছাড়", "২০% ছাড়", "নতুন", "বেস্ট সেলার", "স্টক সীমিত", "গিফটের জন্য দারুণ", "Premium", "চার্চের জন্য"].map(t => `<button type="button" class="chip" onclick="addHl('${t}')">+ ${t}</button>`).join("")}</div></div>
    <div class="chk"><label><input type="checkbox" name="ft" ${x.ft ? "checked" : ""}> Featured</label><label><input type="checkbox" name="fs" ${x.fs ? "checked" : ""}> Flash sale offer</label><label><input type="checkbox" name="nw" ${x.nw ? "checked" : ""}> New arrival</label><label><input type="checkbox" name="bs" ${x.bs ? "checked" : ""}> Best seller</label><label><input type="checkbox" name="off" ${x.off ? "checked" : ""}> Hide from website</label></div>
    <div class="filters"><button class="btn">${ic("check")} ${isNew ? "Publish product" : "Save product"}</button><a class="btn w" href="#products">← Cancel and go back</a></div></form>`;
-  const drawColors = () => { $("#clist").innerHTML = colors.length ? colors.map((c, i) => `<span class="chip on"><i style="background:${QUICK_COLORS[c] || "#ccc"}"></i>${esc(c)} <span class="x" onclick="rmColor(${i})">✕</span></span>`).join("") : '<span class="hint">No colours (fine for food and litter)</span>'; drawGal() };
+  const drawColors = () => { $("#clist").innerHTML = colors.length ? colors.map((c, i) => `<span class="chip on"><i style="background:${QUICK_COLORS[c] || "#ccc"}"></i>${esc(c)} <span class="x" onclick="rmColor(${i})">✕</span></span>`).join("") : '<span class="hint">No colours (fine for most items)</span>'; drawGal() };
   const drawGal = () => {
     $("#glist").innerHTML = gal.map((g, i) => `<div class="gal"><div class="pv">${g.s ? `<img src="${esc(imgSrc(g.s))}" data-r="${esc(g.r || "")}" onerror="if(this.dataset.r&&this.src!==this.dataset.r)this.src=this.dataset.r">` : "No image"}</div><div class="form" style="gap:8px">
       <div class="filters" style="justify-content:space-between"><b>${i ? "Gallery image #" + (i + 1) : "Main image"}</b>${i ? `<button type="button" class="btn rd s" onclick="rmGal(${i})">${ic("trash")} Remove</button>` : ""}</div>
@@ -67,12 +72,13 @@ async function ProductEdit(V, id) {
   window.galUrl = (i, v) => { v = v.trim(); if (v && !/^https:\/\//.test(v)) return toast("Use an https:// link"); gal[i].s = v; gal[i].r = ""; drawGal() };
   window.galColor = (i, c) => { gal[i].c = c; drawGal() };
   drawColors();
+  window.addHl = t => { const i = $("#hlin"), L = i.value.split(",").map(v => v.trim()).filter(Boolean); if (!L.includes(t)) L.push(t); i.value = L.join(", ") };
   $("#pf").onsubmit = async e => {
     e.preventDefault(); const F = new FormData(e.target), g = k => (F.get(k) || "").toString().trim();
     const reg = +g("reg") || 0, sale = +g("sale") || 0;
     const y = { id: x.id, n: g("n"), b: g("b") }; if (g("t")) y.t = g("t");
     if (sale && reg && sale < reg) { y.p = sale; y.o = reg } else if (reg || sale) y.p = sale || reg;
-    if (g("st") !== "") y.st = +g("st"); if (g("sz")) y.sz = g("sz"); if (colors.length) y.cl = colors.join(", "); if (g("sd")) y.sd = g("sd"); if (g("d")) y.d = g("d");
+    if (g("st") !== "") y.st = +g("st"); if (g("sz")) y.sz = g("sz"); if (colors.length) y.cl = colors.join(", "); if (g("sd")) y.sd = g("sd"); if (g("d")) y.d = g("d"); if (g("sd_en")) y.sd_en = g("sd_en"); if (F.get("fd")) y.fd = 1; const hl = g("hl").split(",").map(v => v.trim()).filter(Boolean).slice(0, 6); if (hl.length) y.hl = hl;
     for (const b of ["ft", "fs", "nw", "bs", "off"]) if (F.get(b)) y[b] = 1;
     const main = gal[0] || {}; if (main.s) { if (/^https?:/.test(main.s)) y.r = main.s; else { y.i = main.s; if (main.r) y.r = main.r } }
     const more = gal.slice(1).filter(q => q.s).map(q => ({ s: q.s, c: q.c || "" })); if (more.length) y.g = more;
@@ -91,13 +97,14 @@ async function aiWrite(b) {
   let sd, d;
   if (j.text) { [sd, d] = j.text.split(/\n-{3,}\n/); }
   else {   // built-in writer (no API key needed)
-    const low = (n + " " + c).toLowerCase(), kind = /litter/.test(low) ? "litter" : /treat/.test(low) ? "treat" : /pouch|wet|can/.test(low) ? "wet" : /food|kibble|dry/.test(low) ? "food" : /shampoo/.test(low) ? "care" : "item";
-    const pet = /dog|puppy/.test(low) ? "dog" : /bird|parrot|budgie/.test(low) ? "bird" : /rabbit/.test(low) ? "rabbit" : /fish|betta/.test(low) ? "fish" : "cat";
-    const T = { food: [`${br || "This"} ${n.replace(br, "").trim()} gives your ${pet} complete, balanced daily nutrition with a taste they love.`, [`Complete and balanced food for everyday feeding`, `Protein for strong muscles and healthy growth`, `Helps keep skin and coat shiny`, `Feed as per the guide on the pack; keep fresh water nearby`, `Store in a cool, dry place and close the pack after use`]],
-      wet: [`Tasty ${br} wet food your ${pet} will love, with extra moisture to help hydration.`, [`Soft, juicy and easy to eat`, `Adds water to your ${pet}'s diet`, `Serve alone or mix with dry food`, `Refrigerate after opening and use within 24 hours`]],
-      treat: [`${br} treats are a delicious reward for training, bonding and playtime.`, [`Great for rewarding good behaviour`, `Easy to serve, loved by picky eaters`, `Give as a treat, not as a full meal`, `Keep sealed in a cool, dry place`]],
-      litter: [`${br} litter keeps your home fresh with strong odour control and easy scooping.`, [`Quick clumping for easy cleaning`, `Locks in odour`, `Low dust and gentle on paws`, `Fill 5-7 cm deep; scoop daily and top up as needed`]],
-      care: [`${br} care product to keep your ${pet} clean, fresh and comfortable.`, [`Gentle formula`, `Use as directed on the label`, `For external use only`, `Keep out of reach of children`]],
+    const low = (n + " " + c).toLowerCase(), kind = /tree/.test(low) ? "tree" : /light|led|fairy/.test(low) ? "light" : /ball|ornament|bauble/.test(low) ? "ball" : /wreath|garland/.test(low) ? "wreath" : /star|topper/.test(low) ? "star" : /santa|gnome|snowman|reindeer|showpiece/.test(low) ? "santa" : /gift|stocking|box|bag/.test(low) ? "gift" : "item";
+    const T = { tree: [`${n}: a full, natural looking Christmas tree for your home, church or office.`, [`Thick branches that look full from every side`, `Strong stand, easy to set up and fold away`, `Decorate with balls, lights and a star on top`, sz ? `Sizes: ${sz}` : `Ask us on WhatsApp for sizes`]],
+      light: [`${n}: warm, sparkling lights to make your tree and home glow this Christmas.`, [`Bright LED, low power use`, `For the tree, windows, walls and doors`, `Easy to wrap and hang`, `Keep away from water`]],
+      ball: [`${n}: shiny Christmas balls that make any tree look festive and rich.`, [`Light and easy to hang`, `Shatter resistant, safe for homes with children`, `Mix colours for a designer look`, `Store in the box for next year`]],
+      wreath: [`${n}: a beautiful wreath to welcome guests at your door this Christmas.`, [`Ready to hang on the door or wall`, `Full, rich look`, `Looks great with fairy lights`, `Easy to store for next year`]],
+      star: [`${n}: a shining star to crown your Christmas tree.`, [`Fits most tree tops`, `Bright, eye catching finish`, `Light weight and easy to fix`, `Store in the box for next year`]],
+      santa: [`${n}: a cheerful Christmas showpiece for your table, shelf or doorway.`, [`Soft, good quality finish`, `Perfect for home, church and office decor`, `A lovely Christmas gift too`, `Easy to store for next year`]],
+      gift: [`${n}: festive Christmas gifting and decor for your loved ones.`, [`Good quality, festive design`, `Great for gifts and home decor`, `Hang on the tree, wall or fireplace`, `Ask us on WhatsApp for more designs`]],
       item: [`${n} from Christmas Gallery: a beautiful piece to make your home shine this Christmas.`, [`Hand picked, good quality finish`, `Looks great on the tree, table, door or wall`, `Easy to store for next year`, sz ? `Available: ${sz}` : `Ask us on WhatsApp for more details`]] }[kind];
     sd = T[0]; d = T[1].map(s => "• " + s).join("\n");
   }
@@ -192,13 +199,32 @@ async function moveBan(i, d) { const B = DB.banners, k = i + d; if (k < 0 || k >
 
 /* ---------- homepage CMS ---------- */
 async function CMS(V) {
-  title("Homepage CMS"); const S = await load("site", true); const c = S.cms = S.cms || {}; const P = allProducts().filter(x => x.p);
-  V.innerHTML = head("Homepage content", "Edit the words and offers on your homepage") + `<form class="form" id="cmsf">
-   <div class="card"><div class="card-h"><h3>Top bar messages</h3></div><div class="card-b form"><div class="fld"><label>Rotating messages (one per line)</label><textarea name="ticker">${esc((c.ticker || []).join("\n"))}</textarea></div><div class="fld"><label>Announcement bar <i>(optional, shows above the header)</i></label><input name="announce" value="${esc(c.announce || "")}" placeholder="e.g. Free delivery on orders over ৳2000 this week!"></div></div></div>
-   <div class="card"><div class="card-h"><h3>Deal of the Day</h3></div><div class="card-b row r2"><div class="fld"><label>Product</label><select name="deal">${P.map(x => `<option value="${esc(x.id)}" ${c.deal?.id === x.id ? "selected" : ""}>${esc(x.n)} — ${tk(x.p)}</option>`).join("")}</select></div><div class="fld"><label>Offer ends <i>(empty = midnight every day)</i></label><input type="datetime-local" name="ends" value="${esc(c.deal?.ends || "")}"></div></div></div>
-   <div class="card"><div class="card-h"><h3>About us</h3></div><div class="card-b"><div class="fld"><label>About text <i>(empty = keep the current text)</i></label><textarea name="about" style="min-height:130px">${esc(c.about || "")}</textarea></div></div></div>
-   <div><button class="btn">${ic("check")} Save homepage</button></div></form>`;
-  $("#cmsf").onsubmit = async e => { e.preventDefault(); const F = new FormData(e.target); c.ticker = F.get("ticker").split("\n").map(s => s.trim()).filter(Boolean); c.announce = F.get("announce").trim(); c.deal = { id: F.get("deal"), ends: F.get("ends") }; c.about = F.get("about").trim(); if (await save("site")) toast("Homepage saved ✓") };
+  title("Site text"); const S = await load("site", true); const c = S.cms = S.cms || {}; c.en = c.en || {}; const st = S.store = S.store || {}; const dl = S.delivery = S.delivery || {};
+  let ALLTX = []; try { ALLTX = await (await fetch("texts.json?v=" + Date.now())).json() } catch (e) {}
+  const tx = S.tx = S.tx || {};
+  // main texts: [key, label, bangla value getter/setter, English default]
+  const MT = [
+    ["store_tagline", "Line under the shop name", () => st.tagline || "", v => st.tagline = v, "Every Christmas item in one place"],
+    ["cms_hero_caption", "Line on the big top photo", () => c.hero_caption || "", v => c.hero_caption = v, "Every Christmas decoration in one place"],
+    ["cms_trees_title", "Christmas Tree section: title", () => c.trees_title || "", v => c.trees_title = v, "Christmas Trees"],
+    ["cms_trees_sub", "Christmas Tree section: small line", () => c.trees_sub || "", v => c.trees_sub = v, "Pick the size that fits your room"],
+    ["cms_products_title", "Products section: title", () => c.products_title || "", v => c.products_title = v, "Our Christmas items"],
+    ["cms_products_sub", "Products section: small line", () => c.products_sub || "", v => c.products_sub = v, "Tap a photo to see it bigger."],
+    ["cms_count_title", "Christmas countdown: title", () => c.count_title || "", v => c.count_title = v, "Time left until Christmas"],
+    ["cms_count_text", "Christmas countdown: small line", () => c.count_text || "", v => c.count_text = v, "Order your decorations before the stock runs out."],
+    ["cms_contact_title", "Contact section: title", () => c.contact_title || "", v => c.contact_title = v, "For any question or order"],
+    ["cms_contact_text", "Contact section: small line", () => c.contact_text || "", v => c.contact_text = v, "Message or call us to know price, stock or delivery."],
+    ["delivery_time", "Delivery time line", () => dl.note || "", v => dl.note = v, "Dhaka 1-2 days, outside Dhaka 2-4 days"],
+    ["cms_footer", "Footer text (about the shop)", () => c.about || "", v => c.about = v, ""]];
+  const row = (lab, nb, vb, ne, ve, phe) => `<div class="txr"><div class="txl">${esc(lab)}</div><div class="row r2"><div class="fld"><label>বাংলা</label><textarea rows="2" name="${nb}">${esc(vb)}</textarea></div><div class="fld"><label>English</label><textarea rows="2" name="${ne}" placeholder="${esc(phe || "")}">${esc(ve)}</textarea></div></div></div>`;
+  const drawAll = q => { q = (q || "").toLowerCase(); $("#txall").innerHTML = ALLTX.map((t, i) => [t, i]).filter(([t]) => !q || (t[0] + " " + t[1] + " " + ((tx[t[0]] || {}).b || "") + " " + ((tx[t[0]] || {}).e || "")).toLowerCase().includes(q)).map(([t, i]) => row((t[2] === "m" ? "Button / message: " : "") + t[0], "tb" + i, (tx[t[0]] || {}).b || t[0], "te" + i, (tx[t[0]] || {}).e || t[1], t[1])).join("") || '<p class="mu">Nothing found</p>' };
+  V.innerHTML = head("Site text", "Change any word on the website, in Bangla and English") + `<form class="form" id="cmsf">
+   <div class="card"><div class="card-h"><h3>Main texts</h3></div><div class="card-b form">${MT.map(m => row(m[1], "b_" + m[0], m[2](), "e_" + m[0], c.en[m[0]] || "", m[4])).join("")}</div></div>
+   <div class="card"><div class="card-h"><h3>All other words on the website</h3></div><div class="card-b form"><p class="mu sm" style="margin:0">Menu, buttons, order form, messages. Change the words and press Save. Empty box = original text.</p><input id="txq" placeholder="Search a word, e.g. অর্ডার" style="max-width:420px"><div id="txall" class="form"></div></div></div>
+   <div style="position:sticky;bottom:10px"><button class="btn">${ic("check")} Save all text</button></div></form>`;
+  drawAll(""); $("#txq").oninput = e => { collect(); drawAll(e.target.value) };
+  function collect() { ALLTX.forEach((t, i) => { const b = $(`#cmsf [name=tb${i}]`), e = $(`#cmsf [name=te${i}]`); if (!b) return; const bv = b.value.trim(), ev = e.value.trim(); const o = {}; if (bv && bv !== t[0]) o.b = bv; if (ev && ev !== t[1]) o.e = ev; if (o.b || o.e) tx[t[0]] = o; else delete tx[t[0]] }) }
+  $("#cmsf").onsubmit = async e => { e.preventDefault(); const F = new FormData(e.target); MT.forEach(m => { const b = (F.get("b_" + m[0]) || "").toString().trim(), en = (F.get("e_" + m[0]) || "").toString().trim(); m[3](b); if (en) c.en[m[0]] = en; else delete c.en[m[0]] }); collect(); if (await save("site")) toast("Text saved ✓ Refresh the website to see it") };
 }
 
 /* ---------- admins & roles ---------- */

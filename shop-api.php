@@ -20,7 +20,7 @@ $a = $_GET['a'] ?? '';
 
 if ($a === 'order' && $_SERVER['REQUEST_METHOD'] === 'POST') {
   $b = body();
-  if (!empty($b['website'])) out(['ok' => 1, 'no' => 'CG-OK', 'total' => 0, 'ship' => 0]);                 // honeypot: bots fill it
+  if (!empty($b['hp'])) out(['ok' => 1, 'no' => 'CG-OK', 'total' => 0, 'ship' => 0]);                 // honeypot: bots fill it
   if (limited('order', 5, 600)) out(['error' => 'অনেকবার অর্ডার হয়েছে। দয়া করে কল বা WhatsApp করুন।'], 429);
   $name = trim(mb_substr((string)($b['name'] ?? ''), 0, 80));
   $phone = pv_phone((string)($b['phone'] ?? ''));
@@ -45,6 +45,7 @@ if ($a === 'order' && $_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($pay !== 'cod' && mb_strlen(trim((string)($b['trx'] ?? ''))) < 6) out(['error' => 'Transaction ID লিখুন।'], 400); $d = $site['delivery'] ?? [];
   $ship = $area === 'out' ? (int)($d['outside'] ?? 130) : (int)($d['inside'] ?? 70);
   if (!empty($d['free_over']) && $sub >= (int)$d['free_over']) $ship = 0;
+  foreach ($items as $it) if (!empty($prods[$it['id']]['fd'])) $ship = 0;   // product marked 'free delivery'
   $order = ['no' => 'CG-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 6)), 't' => time(), 'name' => $name, 'phone' => $phone, 'address' => $addr, 'area' => $area,
     'note' => trim(mb_substr((string)($b['note'] ?? ''), 0, 300)), 'pay' => $pay, 'trx' => trim(mb_substr((string)($b['trx'] ?? ''), 0, 40)),
     'items' => $items, 'sub' => $sub, 'ship' => $ship, 'total' => $sub + $ship, 'status' => 'pending', 'src' => 'website'];
@@ -77,7 +78,7 @@ if ($a === 'track') {
 
 if ($a === 'review' && $_SERVER['REQUEST_METHOD'] === 'POST') {   // customer review: saved hidden until the admin turns it on
   $b = body();
-  if (!empty($b['website'])) out(['ok' => 1]);
+  if (!empty($b['hp'])) out(['ok' => 1]);
   $name = trim(mb_substr((string)($b['name'] ?? ''), 0, 60)); $text = trim(mb_substr((string)($b['body'] ?? ''), 0, 1000));
   if ($name === '' || $text === '') out(['error' => 'নাম আর মতামত লিখুন।'], 400);
   $prods = pv_all_products(); $pid = (string)($b['pid'] ?? '');
