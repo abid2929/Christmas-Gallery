@@ -5,5 +5,8 @@
         <item name="android:colorAccent">#c9a24b</item>
         <item name="android:statusBarColor">#6e0f1f</item>
         <item name="android:windowBackground">#faf6f0</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="android:navigationBarColor">#ffffff</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

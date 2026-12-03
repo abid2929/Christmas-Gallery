@@ -72,6 +72,14 @@ async function ProductEdit(V, id) {
   window.galUrl = (i, v) => { v = v.trim(); if (v && !/^https:\/\//.test(v)) return toast("Use an https:// link"); gal[i].s = v; gal[i].r = ""; drawGal() };
   window.galColor = (i, c) => { gal[i].c = c; drawGal() };
   drawColors();
+  { // simple mode (Dec 3): rarely used fields go under "More options"
+    const pf = $("#pf"), det = document.createElement("details"); det.className = "adv"; det.innerHTML = '<summary>More options (only if needed)</summary><div class="form adv-b"></div>';
+    const into = det.querySelector(".adv-b"), mv = el => el && into.appendChild(el);
+    mv($("#pf [name=b]")?.closest(".fld")); mv($("#pf [name=col]")?.closest(".fld")); mv($("#pf [name=sz]")?.closest(".box")); mv(pf.querySelector(".aibox")); mv($("#pf [name=d]")?.closest(".fld")); mv($("#pf [name=ft]")?.closest("div.chk"));
+    const r4 = $("#pf [name=t]")?.closest(".fld"); mv(r4);
+    pf.insertBefore(det, pf.querySelector(":scope > .filters"));
+    const ph = $("#glist")?.closest(".box"), first = pf.querySelector(".box"); if (ph && first) pf.insertBefore(ph, first.nextSibling);
+  }
   window.addHl = t => { const i = $("#hlin"), L = i.value.split(",").map(v => v.trim()).filter(Boolean); if (!L.includes(t)) L.push(t); i.value = L.join(", ") };
   $("#pf").onsubmit = async e => {
     e.preventDefault(); const F = new FormData(e.target), g = k => (F.get(k) || "").toString().trim();
@@ -204,7 +212,7 @@ async function CMS(V) {
   const tx = S.tx = S.tx || {};
   // main texts: [key, label, bangla value getter/setter, English default]
   const MT = [
-    ["store_tagline", "Line under the shop name", () => st.tagline || "", v => st.tagline = v, "Every Christmas item in one place"],
+    ["store_tagline", "Line under the shop name", () => st.tagline || "", v => st.tagline = v, "Shuvo Bhai's Christmas shop"],
     ["cms_hero_caption", "Line on the big top photo", () => c.hero_caption || "", v => c.hero_caption = v, "Every Christmas decoration in one place"],
     ["cms_trees_title", "Christmas Tree section: title", () => c.trees_title || "", v => c.trees_title = v, "Christmas Trees"],
     ["cms_trees_sub", "Christmas Tree section: small line", () => c.trees_sub || "", v => c.trees_sub = v, "Pick the size that fits your room"],
@@ -262,6 +270,7 @@ async function Settings(V, tab = "store") {
   if (tab === "sms") body = `<div class="card"><div class="card-h"><div><h3>SMS notifications</h3><p>Works with any Bangladeshi SMS gateway (BulkSMSBD, Alpha SMS, SSL Wireless…)</p></div></div><div class="card-b form"><div class="fld"><label>Gateway URL</label><input name="sec.sms_url" placeholder="${sec.sms_url ? "•••••• (saved)" : "https://gateway.example/api?api_key=KEY&number={number}&message={message}"}" autocomplete="off">${keyNote("sms_url")}<span class="hint">Paste your gateway's "send SMS" link. Put <b>{number}</b> where the phone goes and <b>{message}</b> where the text goes.</span></div><div class="fld"><label>Your number for new-order alerts</label><input name="sec.sms_admin" value="${esc(sec.sms_admin || "")}" placeholder="01XXXXXXXXX"></div><div class="swrow"><div><b>SMS customer when an order is placed</b><small>Also alerts your number above</small></div>${sw("sec.sms_on_order", +sec.sms_on_order)}</div><div class="swrow"><div><b>SMS customer when the order status changes</b></div>${sw("sec.sms_on_status", +sec.sms_on_status)}</div><div class="filters"><input id="smsto" placeholder="Test number 01XXXXXXXXX"><button type="button" class="btn w s" onclick="api('sms_test',{to:$('#smsto').value}).then(j=>toast(j.error||(j.ok?'Test SMS sent ✓':'Failed: '+j.msg)))">Send test SMS</button></div></div></div>`;
   if (tab === "pixel") { const ps = can("dashboard") ? await api("stats") : {}; body = `<div class="card"><div class="card-b form"><div class="note g" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>● Server-side tracking ${sec.capi_token === "__set__" && px.id ? "active" : "not set up yet"}</b><br><span class="sm">Last 30 days: <b>${ps.capi?.events || 0}</b> events, ${ps.capi?.ok || 0} accepted by Meta</span></div></div>
     <div class="fld"><label>FACEBOOK PIXEL ID</label><input name="pixel.id" value="${esc(px.id || "")}" placeholder="15-16 digit number"><span class="hint">Enter your Meta Pixel ID to enable tracking on the website.</span></div>
+    <div class="fld"><label>Facebook domain verification</label><input name="pixel.fbdv" value="${esc(px.fbdv || "")}" placeholder='&lt;meta name="facebook-domain-verification" content="…"&gt; or just the code'><span class="hint">Meta Business Suite → Brand safety → Domains → Add domain → "Meta-tag" option. Copy the whole tag or only the code, paste here, Save, then press Verify on Facebook.</span></div>
     <div class="fld"><label>CONVERSIONS API ACCESS TOKEN</label><input name="sec.capi_token" type="password" autocomplete="new-password" placeholder="EAAxxxxxxxx…"><span class="hint">Needed for server-side tracking (works even with ad blockers). Make it in Meta Events Manager → Settings → Conversions API.</span>${keyNote("capi_token")}</div>
     <div class="fld"><label>TEST EVENT CODE <span class="tag">OPTIONAL</span></label><input name="sec.capi_test" value="${esc(sec.capi_test || "")}"><span class="hint">From Events Manager → Test events. Remove after testing.</span></div>
     <div class="box sm"><b>Tracked events:</b> PageView, ViewContent, Search, AddToCart, InitiateCheckout, Contact (WhatsApp/Call), Purchase.<br><b>Deduplication:</b> browser and server Purchase share the order number as event ID.<br><b>User matching:</b> phone (hashed, BD format), IP, browser, fbp/fbc cookies.</div></div></div>` }

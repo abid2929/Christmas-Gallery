@@ -37,12 +37,16 @@ if ($a === 'login') {
   $_SESSION['tries'] = (int)($_SESSION['tries'] ?? 0);
   if ($_SESSION['tries'] >= 8) out(['error' => 'Too many tries. Close the browser and try again later.'], 429);
   if (!$users) {                                   // first run: create the super admin
-    if (!preg_match('/^[a-z0-9_.]{3,30}$/', $un) || strlen($pw) < 8) out(['error' => 'Username 3+ letters, password 8+ characters.'], 400);
+    if ($un === '') $un = 'admin';                  // password-only login (owner Dec 3)
+    if (!preg_match('/^[a-z0-9_.]{3,30}$/', $un) || strlen($pw) < 8) out(['error' => 'Password must be 8+ characters.'], 400);
     $users = [['u' => $un, 'name' => clean_str($b['name'] ?? 'Super Admin', 60) ?: 'Super Admin', 'role' => 'super', 'hash' => password_hash($pw, PASSWORD_DEFAULT), 'on' => 1]];
     pv_write('users', $users);
   }
-  $found = null; foreach ($users as $u) if ($u['u'] === $un && !empty($u['on'])) $found = $u;
-  if (!$found || !password_verify($pw, $found['hash'])) { $_SESSION['tries']++; usleep(700000); out(['error' => 'Wrong username or password.'], 403); }
+  $found = null;
+  if ($un === '') { foreach ($users as $u) if (!empty($u['on']) && password_verify($pw, $u['hash'])) { $found = $u; break; } }   // password only: whichever admin owns this password
+  else { foreach ($users as $u) if ($u['u'] === $un && !empty($u['on'])) $found = $u; if ($found && !password_verify($pw, $found['hash'])) $found = null; }
+  if (!$found) { $_SESSION['tries']++; usleep(700000); out(['error' => 'Wrong password.'], 403); }
+  $un = $found['u'];
   session_regenerate_id(true);
   $_SESSION['u'] = ['u' => $found['u'], 'name' => $found['name'], 'role' => $found['role']]; $_SESSION['tries'] = 0; $_SESSION['csrf'] = bin2hex(random_bytes(16));
   pv_update('users', function ($us) use ($un) { foreach ($us as &$x) if ($x['u'] === $un) $x['last'] = time(); return $us; });

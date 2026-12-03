@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <title>Christmas Gallery Admin</title>
 <link rel="icon" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="admin.css?v=2.2">
 </head>
 <body>
@@ -17,9 +17,8 @@
  <form class="login" id="loginForm">
   <img src="../img/logo-mark.webp" alt="Christmas Gallery">
   <h2>Christmas Gallery Admin</h2>
-  <p id="loginHint">Sign in to manage your shop</p>
-  <div id="setupName" hidden><input name="name" placeholder="Your name"></div>
-  <input name="user" placeholder="Username" autocomplete="username" required>
+  <p id="loginHint">Enter your password to manage your shop</p>
+  <input name="user" type="hidden" value="" autocomplete="username">
   <input name="pass" type="password" placeholder="Password" autocomplete="current-password" required minlength="8">
   <button class="btn" style="width:100%">Sign in</button>
   <div class="err" id="loginErr"></div>

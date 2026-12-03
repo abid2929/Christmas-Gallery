@@ -113,10 +113,10 @@ async function boot() {
   if (!s) { DEMO = true; document.body.classList.add("is-demo"); await Mock.seed(); s = await Mock.call("state", null, "") }
   if (s.me) { ME = s.me; CSRF = s.csrf; return start() }
   $("#login").hidden = false;
-  if (s.setup) { $("#loginHint").textContent = "First time: create the main (super) admin account. Password 8+ characters."; $("#setupName").hidden = false; $("#loginForm button").textContent = "Create admin & sign in" }
+  if (s.setup) { $("#loginHint").textContent = "First time: make a password for the admin panel (8+ characters). Write it down."; $("#loginForm button.btn").textContent = "Save password & sign in" }
   $("#loginForm").onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target); $("#loginErr").textContent = "";
-    const j = await api("login", { user: f.get("user"), pass: f.get("pass"), name: f.get("name") });
+    const j = await api("login", { user: f.get("user") || "", pass: f.get("pass"), name: "Admin" });
     if (j.error) return $("#loginErr").textContent = j.error;
     ME = j.me; CSRF = j.csrf; $("#login").hidden = true; start();
   };
@@ -137,7 +137,7 @@ function drawNav() {
   /* CG_SIMPLE_NAV */
   const MAIN = ["dashboard", "products", "categories", "orders", "banners", "cms", "reviews"];
   const navA = n => `<a class="nv${route.split("/")[0] === n[0] || (n[0] === "products" && route.startsWith("product")) ? " on" : ""}" href="#${n[0]}">${ic(n[2])}${n[1]}${n[0] === "orders" && pend ? `<span class="bd">${pend}</span>` : ""}</a>`;
-  const MAINSET = ["store", "delivery", "payment", "security"];
+  const MAINSET = ["store", "delivery", "payment", "pixel", "security"];
   let h = NAV.filter(n => MAIN.includes(n[0]) && can(n[3])).sort((a, b) => MAIN.indexOf(a[0]) - MAIN.indexOf(b[0])).map(navA).join("");
   h += SETTINGS.filter(s => MAINSET.includes(s[0]) && (s[0] === "security" || can("settings"))).map(s => `<a class="nv${route === "settings/" + s[0] ? " on" : ""}" href="#settings/${s[0]}">${ic(s[2])}${s[1]}</a>`).join("");
   const moreOn = NAV.some(n => !MAIN.includes(n[0]) && route.split("/")[0] === n[0]) || (route.startsWith("settings/") && !MAINSET.includes(route.slice(9)));
@@ -206,7 +206,8 @@ async function Dash(V) {
   const qa = [["product/new", "plus", "New product", "#f0642a", can("products")], ["neworder", "cart", "Manual order", "#7c3aed", can("orders")], ["pending", "clock", "Pending orders", "#f59e0b", can("orders"), cnt("pending")], ["inventory", "stock", "Update stock", "#16a34a", can("inventory"), low || ""], ["banners", "image", "Banners & offers", "#2563eb", can("banners")], ["store", "ext", "View shop", "#c2185b", true]].filter(x => x[4]);
   V.innerHTML = `
   <div class="hello"><div><h2><span>${greet}</span>, ${esc(ME.name || ME.u || "")} 👋</h2><p><span>Today</span>: <b>${todayOrders}</b> <span class="tl">new orders</span> · <b>${tk(todaySales)}</b> <span class="tl">sales</span> · <b>${cnt("pending")}</b> <span class="tl">waiting</span></p></div></div>
-  <div class="qa">${qa.map(x => `<button class="qa-b" onclick="quick('${x[0]}')" style="--c:${x[3]}"><i>${ic(x[1])}</i><span>${x[2]}</span>${x[5] ? `<em>${x[5]}</em>` : ""}</button>`).join("")}</div>
+  <div class="easy">${[["#orders", "cart", "New orders", "#8a1020", cnt("pending")], ["#product/new", "plus", "Add a product", "#1f7a46"], ["#products", "edit", "Change price or offer", "#b8892f"], ["#cms", "cms", "Change website text", "#5b3a1a"], ["#banners", "image", "Big top photos", "#2563eb"], ["#settings/store", "store", "Shop phone & info", "#6b21a8"]].map(x => `<a class="easy-b" href="${x[0]}" style="--c:${x[3]}"><i>${ic(x[1])}</i><span>${x[2]}</span>${x[4] ? `<em>${x[4]}</em>` : ""}</a>`).join("")}</div>
+  <div class="qa" style="display:none">${qa.map(x => `<button class="qa-b" onclick="quick('${x[0]}')" style="--c:${x[3]}"><i>${ic(x[1])}</i><span>${x[2]}</span>${x[5] ? `<em>${x[5]}</em>` : ""}</button>`).join("")}</div>
   <div class="card card-b" style="margin-bottom:16px"><div class="vis">
    <div style="background:#eef5ff"><div><b style="color:#2563eb">${todayVis.toLocaleString()}</b><small style="color:#2563eb">Unique visitors today</small></div>${ic("users", "color:#2563eb;width:26px;height:26px")}</div>
    <div style="background:#eafaf0"><div><b style="color:#16a34a">${st.live || 0}</b><small style="color:#16a34a">Browsing right now</small></div>${ic("eye", "color:#16a34a;width:26px;height:26px")}</div>
