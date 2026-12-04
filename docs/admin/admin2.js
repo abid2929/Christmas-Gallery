@@ -77,8 +77,11 @@ async function ProductEdit(V, id) {
     const into = det.querySelector(".adv-b"), mv = el => el && into.appendChild(el);
     mv($("#pf [name=b]")?.closest(".fld")); mv($("#pf [name=col]")?.closest(".fld")); mv($("#pf [name=sz]")?.closest(".box")); mv(pf.querySelector(".aibox")); mv($("#pf [name=d]")?.closest(".fld")); mv($("#pf [name=ft]")?.closest("div.chk"));
     const r4 = $("#pf [name=t]")?.closest(".fld"); mv(r4);
-    pf.insertBefore(det, pf.querySelector(":scope > .filters"));
+    mv($("#pf [name=st]")?.closest(".fld")); mv($("#pf [name=sd_en]")?.closest(".fld")); mv($("#hlin")?.closest(".box"));
+    pf.querySelectorAll(":scope .hint").forEach(h => { if (!h.closest("details")) h.remove() });
     const ph = $("#glist")?.closest(".box"), first = pf.querySelector(".box"); if (ph && first) pf.insertBefore(ph, first.nextSibling);
+    pf.insertBefore(det, pf.querySelector(":scope > .filters"));
+    if (ph) { ph.querySelector(".ph p")?.remove(); ph.querySelector(".ph .tag")?.remove(); const h2 = ph.querySelector(".ph h2"); if (h2) h2.textContent = "Photos (first one is the main photo)"; }
   }
   window.addHl = t => { const i = $("#hlin"), L = i.value.split(",").map(v => v.trim()).filter(Boolean); if (!L.includes(t)) L.push(t); i.value = L.join(", ") };
   $("#pf").onsubmit = async e => {

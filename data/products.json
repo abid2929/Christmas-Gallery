@@ -1,1 +1,405 @@
-{"ball": [], "star": [], "santa": [], "wreath": [], "gift": [], "tree": []}
+{
+ "ball": [
+  {
+   "id": "cg1",
+   "n": "Christmas Ball Tube Box",
+   "b": "Christmas Gallery",
+   "i": "p1.webp",
+   "sd": "লম্বা টিউব বক্সে নীল-সিলভার রঙের Christmas ball সেট। ট্রি সাজানোর জন্য দারুণ।",
+   "sd_en": "Tall tube box with a set of blue and silver Christmas balls. Great for decorating the tree.",
+   "ft": 1,
+   "bs": 1,
+   "g": [
+    {
+     "s": "p1-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "p1-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg12",
+   "n": "Red & Gold Ball Set",
+   "b": "Christmas Gallery",
+   "i": "n-redgold.webp",
+   "sd": "লাল আর গোল্ডেন রঙের Christmas ball সেট, ট্রিতে দারুণ মানায়।",
+   "sd_en": "Set of red and golden Christmas balls, looks great on the tree.",
+   "g": [
+    {
+     "s": "n-redgold-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "n-redgold-g2.webp",
+     "c": ""
+    }
+   ],
+   "bs": 1
+  }
+ ],
+ "star": [
+  {
+   "id": "cg4",
+   "n": "Light-up Tree Top Star",
+   "b": "Christmas Gallery",
+   "i": "p4.webp",
+   "sd": "ট্রির মাথায় লাগানোর গোল্ডেন স্টার, ভেতরে আলো জ্বলে।",
+   "sd_en": "Golden tree top star that lights up from inside.",
+   "ft": 1,
+   "g": [
+    {
+     "s": "p4-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "p4-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg7",
+   "n": "Star Fairy Lights (LED)",
+   "b": "Christmas Gallery",
+   "i": "n-lights.webp",
+   "sd": "তারার আকারের ছোট ছোট LED লাইট। ট্রি, জানালা বা দেয়ালে লাগালে ঝলমল করে।",
+   "sd_en": "Small star shaped LED lights. Sparkles on the tree, window or wall.",
+   "ft": 1,
+   "g": [
+    {
+     "s": "n-lights-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "n-lights-g2.webp",
+     "c": ""
+    }
+   ],
+   "bs": 1
+  }
+ ],
+ "santa": [
+  {
+   "id": "cg5",
+   "n": "Dancing Santa Claus Doll",
+   "b": "Christmas Gallery",
+   "i": "p5.webp",
+   "sd": "গান বাজিয়ে নাচে এমন Santa doll। কয়েকটা ডিজাইন আছে (গিটার, ব্যাগ ইত্যাদি)।",
+   "sd_en": "A Santa doll that plays music and dances. Several designs (guitar, bag and more).",
+   "ft": 1,
+   "bs": 1,
+   "g": [
+    {
+     "s": "p5-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "p5-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg21",
+   "n": "Christmas Gnome Pair",
+   "b": "Christmas Gallery",
+   "i": "n2-cg21.webp",
+   "sd": "লাল টুপির দুইটা নরম Gnome পুতুল। টেবিল বা দরজার পাশে দারুণ মানায়।",
+   "sd_en": "A soft pair of red-hat gnomes for a table or doorway.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "n2-cg21-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "n2-cg21-g2.webp",
+     "c": ""
+    }
+   ]
+  }
+ ],
+ "wreath": [
+  {
+   "id": "cg8",
+   "n": "Green Christmas Wreath",
+   "b": "Christmas Gallery",
+   "i": "n-wreath.webp",
+   "sd": "পাইন পাতা, পাইন কোন আর গোল্ডেন ডেকোরেশন দেওয়া সবুজ রিদ। দরজায় ঝোলানোর জন্য।",
+   "sd_en": "Green wreath with pine leaves, pine cones and golden decorations. Made for the door.",
+   "g": [
+    {
+     "s": "n-wreath-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "n-wreath-g2.webp",
+     "c": ""
+    }
+   ],
+   "bs": 1
+  },
+  {
+   "id": "cg25",
+   "n": "White & Gold Wreath",
+   "b": "Christmas Gallery",
+   "i": "n2-cg25.webp",
+   "sd": "সাদা-সোনালি রঙের প্রিমিয়াম দরজার রিদ।",
+   "sd_en": "A premium white and gold door wreath.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "n2-cg25-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "n2-cg25-g2.webp",
+     "c": ""
+    }
+   ]
+  }
+ ],
+ "gift": [
+  {
+   "id": "cg10",
+   "n": "Christmas Stocking",
+   "b": "Christmas Gallery",
+   "i": "n-stocking.webp",
+   "sd": "লাল ভেলভেট আর সাদা ফারের Christmas মোজা। গিফট রাখার জন্য ঝুলিয়ে রাখুন।",
+   "sd_en": "Red velvet Christmas stocking with white fur. Hang it up for gifts.",
+   "g": [
+    {
+     "s": "n-stocking-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "n-stocking-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg14",
+   "n": "Christmas Gift Box Set",
+   "b": "Christmas Gallery",
+   "i": "n-giftset.webp",
+   "sd": "রঙিন র‍্যাপিং করা গিফট বক্স সেট। ট্রির নিচে সাজাতে বা গিফট দিতে।",
+   "sd_en": "Set of colourfully wrapped gift boxes. For under the tree or as a gift.",
+   "g": [
+    {
+     "s": "n-giftset-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "n-giftset-g2.webp",
+     "c": ""
+    }
+   ],
+   "bs": 1
+  }
+ ],
+ "tree": [
+  {
+   "id": "cg17",
+   "n": "Table Top Christmas Tree",
+   "b": "Christmas Gallery",
+   "i": "t-small.webp",
+   "t": "ছোট",
+   "sd": "টেবিল, শেলফ বা অফিস ডেস্কের জন্য ছোট ট্রি।",
+   "sd_en": "Small tree for a table, shelf or office desk.",
+   "g": [
+    {
+     "s": "t-small-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t-small-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg18",
+   "n": "Medium Christmas Tree",
+   "b": "Christmas Gallery",
+   "i": "t-medium.webp",
+   "t": "মাঝারি",
+   "sd": "ড্রইং রুমের কোণার জন্য মাঝারি সাইজের ট্রি।",
+   "sd_en": "Medium size tree for a living room corner.",
+   "g": [
+    {
+     "s": "t-medium-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t-medium-g2.webp",
+     "c": ""
+    }
+   ],
+   "bs": 1
+  },
+  {
+   "id": "cg19",
+   "n": "Big Christmas Tree",
+   "b": "Christmas Gallery",
+   "i": "t-big.webp",
+   "t": "বড়",
+   "sd": "বড় ঘর, অফিস বা দোকানের জন্য বড় ফ্লোর ট্রি।",
+   "sd_en": "Big floor tree for large rooms, offices or shops.",
+   "g": [
+    {
+     "s": "t-big-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t-big-g2.webp",
+     "c": ""
+    }
+   ],
+   "bs": 1
+  },
+  {
+   "id": "cg20",
+   "n": "Snow White Christmas Tree",
+   "b": "Christmas Gallery",
+   "i": "t-snow.webp",
+   "t": "তুষার",
+   "sd": "সাদা তুষারের মতো দেখতে Christmas tree, সাথে বল আর লাইট দিয়ে সাজানো।",
+   "sd_en": "Snow white looking Christmas tree, decorated with balls and lights.",
+   "g": [
+    {
+     "s": "t-snow-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t-snow-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg27",
+   "n": "White & Silver Christmas Tree",
+   "b": "Christmas Gallery",
+   "i": "t2-cg27.webp",
+   "t": "সাদা-রুপালি",
+   "sd": "সাদা আর রুপালি বল দিয়ে সাজানো সুন্দর ট্রি। সাদা দেয়াল বা আধুনিক ঘরে খুব মানায়।",
+   "sd_en": "A tree dressed in white and silver baubles, made for bright modern rooms.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "t2-cg27-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t2-cg27-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg28",
+   "n": "Red & White Classic Tree",
+   "b": "Christmas Gallery",
+   "i": "t2-cg28.webp",
+   "t": "লাল-সাদা",
+   "sd": "লাল আর সাদা অর্নামেন্টে সাজানো লম্বা ক্লাসিক ট্রি। হল রুম বা বড় ঘরের জন্য।",
+   "sd_en": "A tall classic tree in red and white ornaments for a hall or large room.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "t2-cg28-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t2-cg28-g2.webp",
+     "c": ""
+    }
+   ],
+   "bs": 1
+  },
+  {
+   "id": "cg29",
+   "n": "Gold & Rose Luxury Tree",
+   "b": "Christmas Gallery",
+   "i": "t2-cg29.webp",
+   "t": "সোনালি-গোলাপি",
+   "sd": "সোনালি আর হালকা গোলাপি অর্নামেন্টের লাক্সারি ট্রি। গিফট বক্সের সাথে দারুণ লাগে।",
+   "sd_en": "A luxury tree in gold and soft rose, lovely with gift boxes beneath.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "t2-cg29-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t2-cg29-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg30",
+   "n": "Golden Frosted Tree",
+   "b": "Christmas Gallery",
+   "i": "t2-cg30.webp",
+   "t": "সোনালি তুষার",
+   "sd": "তুষার ছোঁয়া পাতায় সোনালি সাজের ট্রি। ঝলমলে আর অভিজাত লুক।",
+   "sd_en": "A frosted tree with golden decorations for a rich, glowing look.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "t2-cg30-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t2-cg30-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg31",
+   "n": "Fully Decorated Grand Tree",
+   "b": "Christmas Gallery",
+   "i": "t2-cg31.webp",
+   "t": "পুরো সাজানো",
+   "sd": "লাইট, বল আর গারল্যান্ড দিয়ে পুরো সাজানো বড় ট্রি। চার্চ, হল বা অনুষ্ঠানের জন্য।",
+   "sd_en": "A big tree fully dressed with lights, baubles and garland for church, hall or events.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "t2-cg31-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t2-cg31-g2.webp",
+     "c": ""
+    }
+   ]
+  },
+  {
+   "id": "cg32",
+   "n": "Classic Green Home Tree",
+   "b": "Christmas Gallery",
+   "i": "t2-cg32.webp",
+   "t": "ক্লাসিক সবুজ",
+   "sd": "ঘন সবুজ পাতা আর রঙিন বলের ঘরোয়া ক্লাসিক ট্রি। বসার ঘরের কোণে চমৎকার।",
+   "sd_en": "A full green classic tree with colourful baubles for a living-room corner.",
+   "nw": 1,
+   "g": [
+    {
+     "s": "t2-cg32-g1.webp",
+     "c": ""
+    },
+    {
+     "s": "t2-cg32-g2.webp",
+     "c": ""
+    }
+   ]
+  }
+ ]
+}

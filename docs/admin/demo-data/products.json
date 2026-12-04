@@ -102,6 +102,7 @@
                     "c": ""
                 }
             ],
+            "bs": 1,
             "p": 1200,
             "st": 4
         }
@@ -147,6 +148,7 @@
                     "c": ""
                 }
             ],
+            "bs": 1,
             "p": 350,
             "st": 30
         },
@@ -318,6 +320,7 @@
                     "c": ""
                 }
             ],
+            "bs": 1,
             "p": 420,
             "st": 4
         },
@@ -422,6 +425,7 @@
                     "c": ""
                 }
             ],
+            "bs": 1,
             "p": 5500,
             "st": 4
         },
@@ -508,6 +512,7 @@
                     "c": ""
                 }
             ],
+            "bs": 1,
             "p": 450,
             "st": 25
         },
@@ -529,6 +534,7 @@
                     "c": ""
                 }
             ],
+            "bs": 1,
             "p": 1200,
             "st": 4
         },
@@ -553,6 +559,140 @@
             "p": 150,
             "o": 350,
             "st": 12
+        },
+        {
+            "id": "cg27",
+            "n": "White & Silver Christmas Tree",
+            "b": "Christmas Gallery",
+            "i": "t2-cg27.webp",
+            "t": "সাদা-রুপালি",
+            "sd": "সাদা আর রুপালি বল দিয়ে সাজানো সুন্দর ট্রি। সাদা দেয়াল বা আধুনিক ঘরে খুব মানায়।",
+            "sd_en": "A tree dressed in white and silver baubles, made for bright modern rooms.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "t2-cg27-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "t2-cg27-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 350,
+            "st": 30
+        },
+        {
+            "id": "cg28",
+            "n": "Red & White Classic Tree",
+            "b": "Christmas Gallery",
+            "i": "t2-cg28.webp",
+            "t": "লাল-সাদা",
+            "sd": "লাল আর সাদা অর্নামেন্টে সাজানো লম্বা ক্লাসিক ট্রি। হল রুম বা বড় ঘরের জন্য।",
+            "sd_en": "A tall classic tree in red and white ornaments for a hall or large room.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "t2-cg28-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "t2-cg28-g2.webp",
+                    "c": ""
+                }
+            ],
+            "bs": 1,
+            "p": 950,
+            "st": 8
+        },
+        {
+            "id": "cg29",
+            "n": "Gold & Rose Luxury Tree",
+            "b": "Christmas Gallery",
+            "i": "t2-cg29.webp",
+            "t": "সোনালি-গোলাপি",
+            "sd": "সোনালি আর হালকা গোলাপি অর্নামেন্টের লাক্সারি ট্রি। গিফট বক্সের সাথে দারুণ লাগে।",
+            "sd_en": "A luxury tree in gold and soft rose, lovely with gift boxes beneath.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "t2-cg29-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "t2-cg29-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 1250,
+            "st": 25
+        },
+        {
+            "id": "cg30",
+            "n": "Golden Frosted Tree",
+            "b": "Christmas Gallery",
+            "i": "t2-cg30.webp",
+            "t": "সোনালি তুষার",
+            "sd": "তুষার ছোঁয়া পাতায় সোনালি সাজের ট্রি। ঝলমলে আর অভিজাত লুক।",
+            "sd_en": "A frosted tree with golden decorations for a rich, glowing look.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "t2-cg30-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "t2-cg30-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 250,
+            "st": 4
+        },
+        {
+            "id": "cg31",
+            "n": "Fully Decorated Grand Tree",
+            "b": "Christmas Gallery",
+            "i": "t2-cg31.webp",
+            "t": "পুরো সাজানো",
+            "sd": "লাইট, বল আর গারল্যান্ড দিয়ে পুরো সাজানো বড় ট্রি। চার্চ, হল বা অনুষ্ঠানের জন্য।",
+            "sd_en": "A big tree fully dressed with lights, baubles and garland for church, hall or events.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "t2-cg31-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "t2-cg31-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 180,
+            "o": 380,
+            "st": 12
+        },
+        {
+            "id": "cg32",
+            "n": "Classic Green Home Tree",
+            "b": "Christmas Gallery",
+            "i": "t2-cg32.webp",
+            "t": "ক্লাসিক সবুজ",
+            "sd": "ঘন সবুজ পাতা আর রঙিন বলের ঘরোয়া ক্লাসিক ট্রি। বসার ঘরের কোণে চমৎকার।",
+            "sd_en": "A full green classic tree with colourful baubles for a living-room corner.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "t2-cg32-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "t2-cg32-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 550,
+            "st": 30
         }
     ]
 }
