@@ -6,7 +6,12 @@ const badges = x => [x.ft && '<span class="tag o">Featured</span>', x.fs && '<sp
 function cats() { return (DB.categories || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0)) }
 function findProd(id) { const P = DB.products; for (const k in P) { const j = (P[k] || []).findIndex((x, jj) => (x.id || k + jj) === id); if (j > -1) return { k, j, x: P[k][j] } } return null }
 function newId() { return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) }
-async function upFile(file) { const fd = new FormData(); fd.append("photo", file); toast("Uploading…"); const j = await api("upload", null, "", fd); if (j.error) { toast(j.error); return null } toast("Image uploaded ✓"); return j.i }
+async function shrinkImg(file) { // phone photos: fix rotation, max 1600px, never upscale
+  try { if (!/^image\/(jpeg|png|webp)/.test(file.type)) return file; const bm = await createImageBitmap(file, { imageOrientation: "from-image" }); const k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, "image/webp", .9)) || await new Promise(r => c.toBlob(r, "image/jpeg", .9)); if (!b || (k === 1 && b.size > file.size)) return file;
+    return new File([b], "photo." + (b.type === "image/webp" ? "webp" : "jpg"), { type: b.type }) } catch (e) { return file } }
+async function upFile(file) { file = await shrinkImg(file); const fd = new FormData(); fd.append("photo", file); toast("Uploading…"); const j = await api("upload", null, "", fd); if (j.error) { toast(j.error); return null } toast("Image uploaded ✓"); return j.i }
 async function pullPhotos(b) { b.disabled = true; toast("Copying photos to your server…"); const j = await api("pull", {}); b.disabled = false; toast(j.error || `Done: ${j.new} new, ${j.have} already there, ${j.fail} failed`) }
 
 /* ---------- products ---------- */
@@ -46,7 +51,7 @@ async function ProductEdit(V, id) {
    <span class="hint" style="margin-top:-8px">Leave both prices empty to show "Ask price on WhatsApp".</span>
    <div class="box row r2" style="background:#fff"><div class="fld"><label>Available sizes / weights</label><input name="sz" value="${esc(x.sz || "")}" placeholder="e.g. 4 ft, 5 ft, 6 ft"><span class="hint">Separate with commas. Customers choose one when ordering.</span></div>
     <div class="fld"><label>Colours <i>(for balls, lights, ribbons)</i></label><div class="chips" id="clist"></div><div class="chips" style="margin-top:4px"><span class="hint">Quick add:</span>${Object.keys(QUICK_COLORS).map(c => `<button type="button" class="chip" onclick="addColor('${c}')"><i style="background:${QUICK_COLORS[c]}"></i>+ ${c}</button>`).join("")}</div><div class="filters" style="margin-top:6px"><input id="cnew" placeholder="Other colour" style="min-width:0;flex:1"><button type="button" class="btn s" onclick="addColor($('#cnew').value)">+ Add</button></div></div></div>
-   <div class="box"><div class="ph" style="margin:0 0 10px"><div><h2 style="font-size:15px">Product images & colour gallery</h2><p>First image is the main photo. Add as many as you like; tag a colour to show the right photo.</p></div><span class="tag o">Image 1 required · unlimited gallery</span></div><div id="glist" class="grid" style="gap:12px"></div><button type="button" class="add-more" style="margin-top:12px" onclick="addGal()">+ Add more image</button></div>
+   <div class="box"><div class="ph" style="margin:0 0 10px"><div><h2 style="font-size:15px">Product images & colour gallery</h2><p>First image is the main photo. Add as many as you like; tag a colour to show the right photo.</p></div><span class="tag o">Image 1 required · unlimited gallery</span></div><div id="glist"></div></div>
    <div class="aibox"><div><b>✦ AI product copywriter</b><small>Writes the short and full description from the title, brand and category in one click</small></div><button type="button" class="btn vi s" onclick="aiWrite(this)">✦ Write with AI</button></div>
    <div class="fld"><label>Short description</label><textarea name="sd" maxlength="600" style="min-height:70px" placeholder="Main benefits in one or two lines">${esc(x.sd || "")}</textarea></div>
    <div class="fld"><label>Short description in English <i>(shown when a customer taps English)</i></label><textarea name="sd_en" maxlength="600" style="min-height:60px" placeholder="One or two lines in English">${esc(x.sd_en || "")}</textarea></div>
@@ -59,15 +64,19 @@ async function ProductEdit(V, id) {
    <div class="filters"><button class="btn">${ic("check")} ${isNew ? "Publish product" : "Save product"}</button><a class="btn w" href="#products">← Cancel and go back</a>${isNew ? "" : `<button type="button" class="btn rd" style="margin-left:auto" onclick="delProd('${esc(x.id)}')">${ic("trash")} Delete product</button>`}</div></form>`;
   const drawColors = () => { $("#clist").innerHTML = colors.length ? colors.map((c, i) => `<span class="chip on"><i style="background:${QUICK_COLORS[c] || "#ccc"}"></i>${esc(c)} <span class="x" onclick="rmColor(${i})">✕</span></span>`).join("") : '<span class="hint">No colours (fine for most items)</span>'; drawGal() };
   const drawGal = () => {
-    $("#glist").innerHTML = gal.map((g, i) => `<div class="gal"><div class="pv">${g.s ? `<img src="${esc(imgSrc(g.s))}" data-r="${esc(g.r || "")}" onerror="if(this.dataset.r&&this.src!==this.dataset.r)this.src=this.dataset.r">` : "No image"}</div><div class="form" style="gap:8px">
-      <div class="filters" style="justify-content:space-between"><b>${i ? "Gallery image #" + (i + 1) : "Main image"}</b>${i ? `<button type="button" class="btn rd s" onclick="rmGal(${i})">${ic("trash")} Remove</button>` : ""}</div>
-      <div class="row r2"><input type="file" accept="image/*" onchange="galFile(${i},this)"><input placeholder="…or paste an image link (https://)" value="${esc(/^https?:/.test(g.s) ? g.s : "")}" onchange="galUrl(${i},this.value)"></div>
-      ${colors.length ? `<div class="chips"><span class="hint">Colour:</span><button type="button" class="chip ${!g.c ? "on" : ""}" onclick="galColor(${i},'')">All colours</button>${colors.map(c => `<button type="button" class="chip ${g.c === c ? "on" : ""}" onclick="galColor(${i},'${esc(c)}')"><i style="background:${QUICK_COLORS[c] || "#ccc"}"></i>${esc(c)}</button>`).join("")}</div>` : ""}</div></div>`).join("");
+    const tiles = gal.map((g, i) => g.s ? `<div class="gt${i ? "" : " main"}"><img src="${esc(imgSrc(g.s))}" data-r="${esc(g.r || "")}" onerror="if(this.dataset.r&&this.src!==this.dataset.r)this.src=this.dataset.r" alt="">
+      ${i ? `<button type="button" class="gmain" onclick="galMain(${i})">মূল করুন</button>` : `<span class="gbadge">মূল ছবি</span>`}
+      <button type="button" class="gx" title="সরান" onclick="rmGal(${i})">✕</button>
+      <div class="gbar"><label class="gchg">ছবি বদলান<input type="file" accept="image/*" hidden onchange="galFile(${i},this)"></label></div>
+      ${colors.length ? `<select class="gcol" onchange="galColor(${i},this.value)"><option value="">সব কালার</option>${colors.map(c => `<option ${g.c === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>` : ""}</div>` : "").join("");
+    $("#glist").innerHTML = `<div class="gtiles">${tiles}<label class="gadd"><span>＋</span><b>ছবি যোগ করুন</b><small>একবারে একটা ছবি। আরও ছবি দিতে আবার চাপুন</small><input type="file" accept="image/*" hidden onchange="galAdd(this)"></label></div>`;
   };
   window.addColor = c => { c = (c || "").trim(); if (c && !colors.includes(c)) colors.push(c); $("#cnew").value = ""; drawColors() };
   window.rmColor = i => { colors.splice(i, 1); drawColors() };
   window.addGal = () => { gal.push({ s: "", c: "" }); drawGal() };
-  window.rmGal = i => { if (!confirm("এই ছবিটা সরিয়ে দেবেন? (Save চাপলে চূড়ান্ত হবে)")) return; gal.splice(i, 1); drawGal() };
+  window.rmGal = i => { if (!confirm("এই ছবিটা সরিয়ে দেবেন? (Save চাপলে চূড়ান্ত হবে)")) return; gal.splice(i, 1); if (!gal.length) gal.push({ s: "", c: "" }); drawGal() };
+  window.galMain = i => { const [g] = gal.splice(i, 1); gal.unshift(g); drawGal() };
+  window.galAdd = async inp => { const fs = [...inp.files]; inp.value = ""; for (const f of fs) { const p = await upFile(f); if (!p) continue; const e = gal.find(g => !g.s); if (e) { e.s = p; e.r = "" } else gal.push({ s: p, c: "" }); drawGal() } };
   window.galFile = async (i, inp) => { const f0 = inp.files[0]; if (!f0) return; const p = await upFile(f0); if (p) { gal[i].s = p; gal[i].r = ""; drawGal() } };
   window.galUrl = (i, v) => { v = v.trim(); if (v && !/^https:\/\//.test(v)) return toast("Use an https:// link"); gal[i].s = v; gal[i].r = ""; drawGal() };
   window.galColor = (i, c) => { gal[i].c = c; drawGal() };
