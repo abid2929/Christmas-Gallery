@@ -549,8 +549,8 @@ section{padding:88px 0}
 .cat{line-height:1.25}
 .cat{display:grid}
 .cat>.c{grid-area:1/1}
-.cat>small{grid-area:1/1;align-self:end;margin:0 0 14px 16px;position:relative;z-index:1;color:var(--gold2);font-family:"CGBn","Hind Siliguri",sans-serif;font-size:12.5px;font-weight:500}
-.cat .cn{grid-area:1/1;align-self:end;margin:0 14px 36px 16px;position:relative;z-index:1}
+.cat>small{grid-area:1/1;align-self:end;margin:0 0 14px 16px;position:relative;z-index:1;color:#fff;font-family:"CGBn","Hind Siliguri",sans-serif;font-size:15px;font-weight:600;line-height:1.5;background:rgba(0,0,0,.5);padding:3px 14px;border-radius:99px;text-shadow:0 1px 2px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cat .cn{grid-area:1/1;align-self:end;margin:0 14px 52px 16px;position:relative;z-index:1}
 @media (max-width:760px){.cats{grid-template-columns:repeat(var(--n,8),minmax(130px,1fr));gap:12px}.cat{font-size:15px}}
 
 /* product cards: borderless boutique */
@@ -568,10 +568,10 @@ section{padding:88px 0}
 .card .price{color:var(--bur)}
 .price.ask{font-family:"CGBn","Hind Siliguri",sans-serif;font-size:14.5px;color:#8a6a1f;font-weight:500}
 .badges{top:14px;left:14px}
-.badge{background:rgba(251,247,240,.94);color:var(--em2);font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:4px;letter-spacing:.6px;text-transform:uppercase;backdrop-filter:blur(4px)}
+.badge{background:rgba(251,247,240,.94);color:var(--em2);font-size:12px;font-weight:600;padding:4px 11px;border-radius:4px;letter-spacing:.6px;text-transform:uppercase;backdrop-filter:blur(4px)}
 .badge.off{background:var(--bur);color:#fff}
 .badge.nw,.badge.bs,.badge.g{background:rgba(251,247,240,.94);color:var(--em2)}
-.size{border-radius:4px;font-weight:600;font-size:11.5px;letter-spacing:.4px}
+.size{border-radius:4px;font-weight:600;font-size:13.5px;letter-spacing:.4px}
 .order{margin-top:8px}
 .order .btn{padding:11px 12px;font-size:14px;border-radius:8px}
 .card .btn-cart{background:transparent;color:var(--em2);border:1px solid rgba(138,16,32,.55)}
@@ -658,7 +658,7 @@ footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","
  .cats{grid-template-columns:repeat(2,1fr)!important;overflow:visible;padding:0;scroll-snap-type:none;gap:12px}
  .cat .c{aspect-ratio:4/3}
  .cat{font-size:16px}
- .cat .cn{margin:0 12px 32px 14px}.cat>small{margin:0 0 12px 14px}
+ .cat .cn{margin:0 12px 48px 14px}.cat>small{margin:0 0 12px 14px}
 }
 @media (min-width:761px) and (max-width:1100px){.cats{grid-template-columns:repeat(3,1fr)}.cat .c{aspect-ratio:4/3}}
 .topbanner{background:radial-gradient(circle at 50% 50%,#7a0f1e,#3a0610);line-height:0}
@@ -688,7 +688,7 @@ footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","
 .hero .slide-grid .pic:after{display:none!important}
 .hero .slide-grid .pic .note{display:none!important}
 .hero .slide-grid>div:first-child{max-width:52%!important;margin:0!important;text-align:left;align-self:flex-start}
-.hero .tag{font-family:"CGBn","Poppins","Hind Siliguri",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:2.5px;font-size:12.5px;font-weight:600;color:var(--gold2);margin-bottom:12px}
+.hero .tag{font-family:"CGBn","Poppins","Hind Siliguri",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:2px;font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:12px}
 .hero .tag:before{display:none}
 .hero .slide-grid h1,.hero .slide-grid h2{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali",serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:clamp(34px,5.4vw,72px);line-height:1.02;text-shadow:0 6px 30px rgba(0,0,0,.3)}
 .hero .pill{display:inline-block;margin-top:18px;background:#fff;color:var(--em);font-family:"CGBn","Poppins","Hind Siliguri",sans-serif;font-weight:700;font-size:13px;letter-spacing:.8px;text-transform:uppercase;border-radius:999px;padding:7px 16px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
@@ -699,7 +699,7 @@ footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","
  .hero .slide-grid .pic{width:60%!important}
  .hero .slide-grid .pic img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 34%)!important}
  .hero .slide-grid>div:first-child{max-width:62%!important}
- .hero .tag{font-size:9.5px;letter-spacing:1.6px;margin-bottom:6px}
+ .hero .tag{font-size:12.5px;letter-spacing:1px;margin-bottom:6px}
  .hero .slide-grid h1,.hero .slide-grid h2{font-size:clamp(25px,7.6vw,34px)}
  .hero .pill{font-size:10.5px;padding:5px 11px;margin-top:10px}
  .hero .slide-grid p{display:none!important}
@@ -716,7 +716,7 @@ footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","
 .cats .cat:nth-child(6n+1){--tc:#8a1020}.cats .cat:nth-child(6n+2){--tc:#0f3d2e}.cats .cat:nth-child(6n+3){--tc:#8a6418}
 .cats .cat:nth-child(6n+4){--tc:#5a0a15}.cats .cat:nth-child(6n+5){--tc:#14532d}.cats .cat:nth-child(6n+6){--tc:#a3182b}
 .cat{text-align:center}
-.cat .cn{justify-self:center;text-align:center;margin:0 8px 34px!important;font-family:"CGBnSerif","Hind Siliguri","Playfair Display",sans-serif;font-weight:700}
+.cat .cn{justify-self:center;text-align:center;margin:0 8px 52px!important;font-family:"CGBnSerif","Hind Siliguri","Playfair Display",sans-serif;font-weight:700}
 .cat>small{justify-self:center;margin:0 0 12px!important}
 .cat .c{border-radius:16px;box-shadow:0 10px 24px rgba(90,10,21,.16)}
 @media (max-width:760px){
@@ -785,7 +785,7 @@ header .nav{animation:cgDown .7s cubic-bezier(.2,.7,.2,1) both}
 .sig a{display:inline-flex;align-items:center;gap:5px;color:#f3e6d0;font-weight:600;text-decoration:none;transition:color .2s}.sig a:hover{color:#fff;text-decoration:underline}
 .sig .sg-i{width:15px;height:15px;border-radius:3px;display:grid;place-items:center;flex-shrink:0;color:#fff;font:700 9.5px/1 "CGBn","Hind Siliguri",system-ui,sans-serif}
 .sig .sg-li{background:#0a66c2}.sig .sg-bx{background:linear-gradient(135deg,#ff8a3d,#f04e23)}
-.sig{margin:16px auto 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.1);max-width:none;font-size:11.5px}
+.sig{margin:16px auto 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.1);max-width:none;font-size:13px}
 .copy{padding-bottom:2px}
 @media (max-width:600px){.sig>span:first-child{flex-basis:100%}}
 footer{padding-bottom:20px!important}
@@ -891,7 +891,7 @@ body.notree a[href="#trees"]{display:none!important}
 /* Bangla must never be letter-spaced (it breaks joined letters) - Dec 3 */
 body *{letter-spacing:normal!important}
 .brand small,.kick,.eyebrow,small{text-transform:none!important}
-@media (max-width:760px){.brand small{display:block!important;font-size:11px;margin-top:2px;white-space:nowrap}}
+@media (max-width:760px){.brand small{display:block!important;font-size:12px;margin-top:2px;white-space:nowrap}}
 @media (max-width:360px){.brand small{font-size:10px}}
 
 button,input,select,textarea,option{font-family:inherit}
