@@ -1056,7 +1056,7 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
     <?= $T('cms_contact_title', 'h2') ?>
     <?= $T('cms_contact_text', 'p') ?>
     <a class="ph" href="tel:<?= h($tel) ?>" data-contact><?= h($phone) ?></a>
-    <div class="btns"><a class="btn btn-wa" href="https://wa.me/<?= h($wa) ?>?text=Hello%20Christmas%20Gallery%2C%20Christmas%20item%20order%20korte%20chai%20%F0%9F%8E%84" target="_blank" rel="noopener" data-contact><?= bi('WhatsApp এ মেসেজ', 'Message on WhatsApp') ?></a><a class="btn btn-gold" href="tel:<?= h($tel) ?>" data-contact><?= bi('কল করুন', 'Call us') ?></a></div>
+    <div class="btns"><a class="btn btn-wa" href="https://wa.me/<?= h($wa) ?>?text=<?= rawurlencode('হ্যালো Christmas Gallery, Christmas এর জিনিস অর্ডার করতে চাই।') ?>" target="_blank" rel="noopener" data-contact><?= bi('WhatsApp এ মেসেজ', 'Message on WhatsApp') ?></a><a class="btn btn-gold" href="tel:<?= h($tel) ?>" data-contact><?= bi('কল করুন', 'Call us') ?></a></div>
    </div>
    <img src="img/p5-s.webp" alt="Santa Claus" loading="lazy" width="500" height="500">
   </div>
@@ -1082,9 +1082,9 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
  <a href="#shop" data-tab="shop"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><?= bi('শপ', 'Shop') ?></a>
  <a href="#wish" data-tab="wish"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9C1.5 8 3.6 4.8 7 4.8c2 0 3.3 1 5 2.9 1.7-1.9 3-2.9 5-2.9 3.4 0 5.5 3.2 4.2 6.7-1.7 4.4-9.2 9-9.2 9z"/></svg><?= bi('পছন্দ', 'Wishlist') ?><i class="wish-n">০</i></a>
  <a href="#" data-cart data-tab="bag" onclick="return false"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><?= bi('ব্যাগ', 'Bag') ?><i class="cart-n">০</i></a>
- <a class="tb-wa" href="https://wa.me/<?= h($wa) ?>?text=Christmas%20Gallery%20theke%20order%20korte%20chai" target="_blank" rel="noopener" data-contact><svg viewBox="0 0 24 24" class="f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3"/></svg><span>WhatsApp</span></a>
+ <a class="tb-wa" href="https://wa.me/<?= h($wa) ?>?text=<?= rawurlencode('হ্যালো, Christmas Gallery থেকে অর্ডার করতে চাই।') ?>" target="_blank" rel="noopener" data-contact><svg viewBox="0 0 24 24" class="f"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3"/></svg><span>WhatsApp</span></a>
 </nav>
-<a class="fab" href="https://wa.me/<?= h($wa) ?>?text=Christmas%20Gallery%20theke%20order%20korte%20chai" target="_blank" rel="noopener" aria-label="WhatsApp" data-contact><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3"/></svg></a>
+<a class="fab" href="https://wa.me/<?= h($wa) ?>?text=<?= rawurlencode('হ্যালো, Christmas Gallery থেকে অর্ডার করতে চাই।') ?>" target="_blank" rel="noopener" aria-label="WhatsApp" data-contact><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3"/></svg></a>
 
 <div class="drawer" id="drawer"><div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dtitle">
  <div class="dhead"><b id="dtitle">আপনার কার্ট</b><button data-close aria-label="Close">×</button></div>
@@ -1172,7 +1172,7 @@ function priceHTML(p){return p.price?'<span class="price">'+tk(p.price)+(p.old>p
 function pcode(p){return 'CG-'+String(p.id).replace(/^cg/i,'').toUpperCase()}
 function absu(u){try{return new URL(u,location.href).href}catch(e){return u}}
 function plink(p){return absu('#product/'+p.id).replace(/#.*#/,'#')}
-function waLink(p,q,s,c){var t="Hello! 🎄 Christmas Gallery theke ei product ta nite chai:\n\n"+"🛍️ "+p.name+(p.size?" ("+p.size+")":"")+"\n🔖 Code: "+pcode(p)+(s?"\nSize: "+s:"")+(c?"\nColor: "+c:"")+"\nQuantity: "+q+(p.price?"\nPrice: "+p.price+" tk":"\nDam ta janaben please")+"\n📷 Photo: "+absu(String(p.img).replace(/\.webp$/i,'.jpg'))+"\n🔗 Link: "+plink(p)+"\n\nAmar naam:\nPhone:\nAddress:";return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function waLink(p,q,s,c){/* Dec 4: plain Bangla, no emoji (emoji showed as broken boxes in some WhatsApp apps); photo link first for the preview */var T=function(n){return bn(Number(n).toLocaleString('en-IN'))};var t=absu(/(^|\/)img\/p\//.test(String(p.img))?String(p.img):String(p.img).replace(/\.webp$/i,'.jpg'))+"\n\nহ্যালো, Christmas Gallery থেকে এই প্রোডাক্টটা নিতে চাই।\n\nপ্রোডাক্ট: "+p.name+(p.size?" ("+p.size+")":"")+"\nকোড: "+pcode(p)+(s?"\nসাইজ: "+s:"")+(c?"\nকালার: "+c:"")+"\nপরিমাণ: "+bn(q)+"টি"+(p.price?"\nদাম: ৳"+T(p.price*q):"\nদামটা জানাবেন, প্লিজ।")+"\nলিংক: "+plink(p)+"\n\nআমার নাম:\nফোন নম্বর:\nঠিকানা:";return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function badges(p,tree){var o=off(p),b='',n=0;
  if(o){b+='<span class="badge off">-'+num(o)+'%</span>';n++}
  if(p.fd){b+='<span class="badge fd">'+L('ফ্রি ডেলিভারি','Free delivery')+'</span>';n++}
@@ -1372,8 +1372,8 @@ document.getElementById('st-form').addEventListener('submit',function(e){
  (STATIC?Promise.resolve({ok:1,no:'',total:sub()+delivery(),ship:delivery(),wa:1}):DEMO?demoOrder(payload):fetch('shop-api.php?a=order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json()}))
  .then(function(r){
   if(!r.ok)throw new Error(r.error||'error');
-  var txt=lines.map(function(i){return '- ['+pcode(i)+'] '+i.name+(i.size?' ('+i.size+')':'')+(i.v?' ['+i.v+']':'')+' x'+i.qty+' = '+(i.price*i.qty)+' tk'}).join('\n');
-  var msg='Hello! 🎄 Ami website theke order korte chai.'+(r.no?'\nOrder: '+r.no:'')+'\n'+txt+'\nDelivery: '+r.ship+' tk\nTotal: '+r.total+' tk'+(pay!=='cod'?'\nPayment: '+pay+' (TrxID '+f.trx.value+')':'')+'\n\nNaam: '+f.cname.value+'\nPhone: '+ph+'\nAddress: '+f.address.value;
+  var T=function(n){return '৳'+bn(Number(n).toLocaleString('en-IN'))};var txt=lines.map(function(i,k){return bn(k+1)+'. '+i.name+(i.size?' ('+i.size+')':'')+(i.v?' ['+i.v+']':'')+'\n   কোড: '+pcode(i)+' | '+bn(i.qty)+'টি'+(i.price?' = '+T(i.price*i.qty):'')}).join('\n');
+  var msg='হ্যালো, আমি Christmas Gallery ওয়েবসাইট থেকে অর্ডার করেছি।'+(r.no?'\nঅর্ডার নম্বর: '+r.no:'')+'\n\n'+txt+'\n\nডেলিভারি চার্জ: '+T(r.ship)+'\nমোট: '+T(r.total)+'\nপেমেন্ট: '+(pay==='cod'?'ক্যাশ অন ডেলিভারি':pay+' (TrxID '+f.trx.value+')')+'\n\nনাম: '+f.cname.value+'\nফোন: '+ph+'\nঠিকানা: '+f.address.value;
   document.getElementById('d-code').textContent=r.no;document.getElementById('d-total').textContent=tk(r.total);
   var wl='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);document.getElementById('d-wa').href=wl;
   if(r.wa){document.getElementById('d-nobox').hidden=true;document.getElementById('d-wahint').hidden=false;try{window.open(wl,'_blank')}catch(e){}}
@@ -1382,7 +1382,7 @@ document.getElementById('st-form').addEventListener('submit',function(e){
  }).catch(function(x){er.textContent=(x&&x.message&&x.message!=='Failed to fetch'&&x.message!=='error')?x.message:L('অর্ডার পাঠানো যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন, অথবা WhatsApp এ অর্ডার দিন।','Could not send the order. Check your internet and try again, or order on WhatsApp.')})
  .finally(function(){btn.disabled=false;btn.innerHTML=old;applyLang()});
 });
-function waReview(d){try{window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Review ('+d.product+')\n'+'★'.repeat(d.rating)+'\n'+d.body+'\n- '+d.name),'_blank')}catch(e){}return {ok:1}}
+function waReview(d){try{window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('রিভিউ ('+d.product+')\n'+'★'.repeat(d.rating)+'\n'+d.body+'\n- '+d.name),'_blank')}catch(e){}return {ok:1}}
 function demoOrder(d){var subtotal=d.items.reduce(function(s,i){return s+ALL[i.id].price*i.q},0),del=delivery();
  return Promise.resolve({ok:1,no:'CG-'+Math.random().toString(16).slice(2,8).toUpperCase(),total:subtotal+del,ship:del})}
 

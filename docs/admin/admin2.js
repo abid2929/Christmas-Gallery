@@ -9,7 +9,7 @@ function newId() { return "p" + Date.now().toString(36) + Math.random().toString
 async function shrinkImg(file) { // phone photos: fix rotation, max 1600px, never upscale
   try { if (!/^image\/(jpeg|png|webp)/.test(file.type)) return file; const bm = await createImageBitmap(file, { imageOrientation: "from-image" }); const k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
     const c = document.createElement("canvas"); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
-    const b = await new Promise(r => c.toBlob(r, "image/webp", .9)) || await new Promise(r => c.toBlob(r, "image/jpeg", .9)); if (!b || (k === 1 && b.size > file.size)) return file;
+    const b = await new Promise(r => c.toBlob(r, "image/jpeg", .9)); // jpg: works everywhere, also for WhatsApp link previews if (!b || (k === 1 && b.size > file.size)) return file;
     return new File([b], "photo." + (b.type === "image/webp" ? "webp" : "jpg"), { type: b.type }) } catch (e) { return file } }
 async function upFile(file) { file = await shrinkImg(file); const fd = new FormData(); fd.append("photo", file); toast("Uploading…"); const j = await api("upload", null, "", fd); if (j.error) { toast(j.error); return null } toast("Image uploaded ✓"); return j.i }
 async function pullPhotos(b) { b.disabled = true; toast("Copying photos to your server…"); const j = await api("pull", {}); b.disabled = false; toast(j.error || `Done: ${j.new} new, ${j.have} already there, ${j.fail} failed`) }
