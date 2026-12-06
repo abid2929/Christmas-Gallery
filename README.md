@@ -45,7 +45,7 @@ Premium red and gold online shop for Christmas balls, tree stars, fairy lights, 
 - Price not set yet? It shows "দাম জানতে মেসেজ করুন" (message us for the price)
 - Fast and search friendly: Lighthouse mobile Performance 96, Accessibility 100, Best Practices 100, SEO 100
 
-**Admin panel (in Bangla, same panel as the other Boostnix shops)**
+**Admin panel (in Bangla, same panel as my other shops)**
 - Dashboard with sales, orders and stock at a glance
 - Products with sizes, colours, gallery and stock; categories and collections; inventory
 - Orders with invoice and CSV export, Steadfast courier hub, customers, reviews
@@ -84,6 +84,6 @@ Product photos are from [Unsplash](https://unsplash.com) (free licence), for exa
 
 <div align="center">
 
-Designed & developed by [**Abid Islam**](https://www.linkedin.com/in/abid-islam-a926ab2b5/) · [**Boostnix Media**](https://boostnixmedia.com/)
+Designed & developed by [**Abid Islam**](https://www.linkedin.com/in/abid-islam-a926ab2b5/)
 
 </div>
