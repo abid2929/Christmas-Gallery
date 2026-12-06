@@ -474,6 +474,191 @@
     ],
     "tree": [
         {
+            "id": "cg40",
+            "n": "Green Normal Christmas Tree",
+            "b": "Christmas Gallery",
+            "i": "real-cg40.webp",
+            "t": "সবুজ নরমাল",
+            "sd": "ঘন সবুজ পাতার সাধারণ Christmas ট্রি। ১ থেকে ৫ ফুট পর্যন্ত সব সাইজ পাওয়া যায়।",
+            "sd_en": "Classic full green Christmas tree, every size from 1 to 5 feet.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg40-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg40-g2.webp",
+                    "c": ""
+                }
+            ],
+            "sz": "১ ফুট, ২ ফুট, ৩ ফুট, ৪ ফুট, ৫ ফুট",
+            "bs": 1,
+            "p": 950,
+            "st": 8
+        },
+        {
+            "id": "cg41",
+            "n": "Jhaw Snow Christmas Tree",
+            "b": "Christmas Gallery",
+            "i": "real-cg41.webp",
+            "t": "ঝাউ স্নো",
+            "sd": "ঝাউ পাতার মতো লম্বা পাতা, আগায় হালকা সাদা স্নো। ১ থেকে ৫ ফুট সব সাইজ।",
+            "sd_en": "Pine-needle (jhaw) tree with frosted snow tips, 1 to 5 feet.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg41-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg41-g2.webp",
+                    "c": ""
+                }
+            ],
+            "sz": "১ ফুট, ২ ফুট, ৩ ফুট, ৪ ফুট, ৫ ফুট",
+            "bs": 1,
+            "p": 450,
+            "st": 25
+        },
+        {
+            "id": "cg42",
+            "n": "White Snow Christmas Tree",
+            "b": "Christmas Gallery",
+            "i": "real-cg42.webp",
+            "t": "সাদা স্নো",
+            "sd": "সবুজ পাতার উপর সাদা তুষারের মতো স্নো দেওয়া ট্রি। ১ থেকে ৫ ফুট সব সাইজ।",
+            "sd_en": "Green tree covered in white snow flocking, 1 to 5 feet.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg42-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg42-g2.webp",
+                    "c": ""
+                }
+            ],
+            "sz": "১ ফুট, ২ ফুট, ৩ ফুট, ৪ ফুট, ৫ ফুট",
+            "bs": 1,
+            "p": 1200,
+            "st": 4
+        },
+        {
+            "id": "cg43",
+            "n": "Pink Snow Christmas Tree",
+            "b": "Christmas Gallery",
+            "i": "real-cg43.webp",
+            "t": "গোলাপি স্নো",
+            "sd": "হালকা গোলাপি রঙের স্নো ট্রি, দেখতে খুব সুন্দর আর আলাদা। ১ থেকে ৫ ফুট সব সাইজ।",
+            "sd_en": "Soft pink snow tree that stands out, 1 to 5 feet.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg43-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg43-g2.webp",
+                    "c": ""
+                }
+            ],
+            "sz": "১ ফুট, ২ ফুট, ৩ ফুট, ৪ ফুট, ৫ ফুট",
+            "bs": 1,
+            "p": 150,
+            "o": 350,
+            "st": 12
+        },
+        {
+            "id": "cg44",
+            "n": "Decorated Tree with Lights",
+            "b": "Christmas Gallery",
+            "i": "real-cg44.webp",
+            "t": "সাজানো + লাইট",
+            "sd": "রঙিন লাইট আর বল দিয়ে পুরো সাজানো সবুজ ট্রি। কিনেই ঘরে বসিয়ে দিতে পারবেন।",
+            "sd_en": "Green tree fully dressed with colourful lights and baubles, ready to place.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg44-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg44-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 350,
+            "st": 30
+        },
+        {
+            "id": "cg45",
+            "n": "Decorated White Snow Tree",
+            "b": "Christmas Gallery",
+            "i": "real-cg45.webp",
+            "t": "সাজানো স্নো",
+            "sd": "লাল ফিতা আর সোনালি অর্নামেন্টে সাজানো সাদা স্নো ট্রি।",
+            "sd_en": "White snow tree dressed with red ribbon and golden ornaments.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg45-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg45-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 950,
+            "st": 8
+        },
+        {
+            "id": "cg46",
+            "n": "Decorated Pink Snow Tree",
+            "b": "Christmas Gallery",
+            "i": "real-cg46.webp",
+            "t": "সাজানো গোলাপি",
+            "sd": "অর্নামেন্ট আর ফিতা দিয়ে সাজানো গোলাপি স্নো ট্রি।",
+            "sd_en": "Pink snow tree decorated with ornaments and ribbon.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg46-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg46-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 1250,
+            "st": 25
+        },
+        {
+            "id": "cg47",
+            "n": "Santa Decorated Tree",
+            "b": "Christmas Gallery",
+            "i": "real-cg47.webp",
+            "t": "Santa সাজ",
+            "sd": "ছোট ছোট Santa পুতুল আর লাইট দিয়ে সাজানো ট্রি। বাচ্চাদের খুব পছন্দ।",
+            "sd_en": "Tree decorated with little Santa dolls and lights, loved by kids.",
+            "nw": 1,
+            "g": [
+                {
+                    "s": "real-cg47-g1.webp",
+                    "c": ""
+                },
+                {
+                    "s": "real-cg47-g2.webp",
+                    "c": ""
+                }
+            ],
+            "p": 250,
+            "st": 4
+        },
+        {
             "id": "cg17",
             "n": "Table Top Christmas Tree",
             "b": "Christmas Gallery",
@@ -491,8 +676,9 @@
                     "c": ""
                 }
             ],
-            "p": 950,
-            "st": 8
+            "p": 180,
+            "o": 380,
+            "st": 12
         },
         {
             "id": "cg18",
@@ -513,8 +699,8 @@
                 }
             ],
             "bs": 1,
-            "p": 450,
-            "st": 25
+            "p": 550,
+            "st": 30
         },
         {
             "id": "cg19",
@@ -535,8 +721,8 @@
                 }
             ],
             "bs": 1,
-            "p": 1200,
-            "st": 4
+            "p": 380,
+            "st": 8
         },
         {
             "id": "cg20",
@@ -556,9 +742,8 @@
                     "c": ""
                 }
             ],
-            "p": 150,
-            "o": 350,
-            "st": 12
+            "p": 650,
+            "st": 25
         },
         {
             "id": "cg27",
@@ -579,8 +764,8 @@
                     "c": ""
                 }
             ],
-            "p": 350,
-            "st": 30
+            "p": 420,
+            "st": 4
         },
         {
             "id": "cg28",
@@ -602,8 +787,9 @@
                 }
             ],
             "bs": 1,
-            "p": 950,
-            "st": 8
+            "p": 220,
+            "o": 420,
+            "st": 12
         },
         {
             "id": "cg29",
@@ -624,8 +810,8 @@
                     "c": ""
                 }
             ],
-            "p": 1250,
-            "st": 25
+            "p": 1200,
+            "st": 30
         },
         {
             "id": "cg30",
@@ -646,8 +832,8 @@
                     "c": ""
                 }
             ],
-            "p": 250,
-            "st": 4
+            "p": 2500,
+            "st": 8
         },
         {
             "id": "cg31",
@@ -668,9 +854,8 @@
                     "c": ""
                 }
             ],
-            "p": 180,
-            "o": 380,
-            "st": 12
+            "p": 4500,
+            "st": 25
         },
         {
             "id": "cg32",
@@ -691,8 +876,8 @@
                     "c": ""
                 }
             ],
-            "p": 550,
-            "st": 30
+            "p": 5500,
+            "st": 4
         }
     ]
 }
