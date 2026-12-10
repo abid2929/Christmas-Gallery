@@ -148,7 +148,7 @@ img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-.xmas{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:.2px}
+.xmas{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-style:italic;font-weight:500;letter-spacing:.2px}
 .ic{width:20px;height:20px;flex:0 0 auto}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
@@ -166,7 +166,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.94);backdro
 .brand{display:flex;align-items:center;gap:11px}
 .brand .tree-ic{width:44px;height:44px;border-radius:50%;background:var(--em);display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--gold)}
 .brand .tree-ic svg path{fill:#8a1020}.brand .tree-ic svg rect{fill:#a3182b}.brand .tree-ic svg circle{fill:#fff}
-.brand b{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",Georgia,serif;font-size:23px;font-weight:700;line-height:1;color:var(--em);letter-spacing:.2px;display:block}
+.brand b{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:23px;font-weight:700;line-height:1;color:var(--em);letter-spacing:.2px;display:block}
 .brand small{display:block;font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
 .menu{display:flex;gap:2px}
 .menu a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink);position:relative}
@@ -198,14 +198,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.94);backdro
 .slide-banner img{width:100%;height:auto;border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid rgba(138,16,32,.5)}
 .bcap{display:none}
 .slide-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:56px 0 72px;min-height:470px}
-.slide-grid h1,.slide-grid h2{font-family:"CGBnSerif","Hind Siliguri","Playfair Display",serif;font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.12;letter-spacing:-.3px}
+.slide-grid h1,.slide-grid h2{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.12;letter-spacing:-.3px}
 .slide-grid p{font-size:17.5px;margin:16px 0 26px;color:rgba(255,255,255,.85);max-width:520px}
 .slide-grid .pic{position:relative;display:grid;place-items:center}
 .slide-grid .pic img{position:relative;width:min(400px,100%);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 22px 22px;box-shadow:0 30px 60px rgba(0,0,0,.4);border:6px solid rgba(255,255,255,.08);outline:1px solid rgba(138,16,32,.6);outline-offset:8px}
 .slide-grid .pic .ring{position:absolute;width:min(460px,110%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(138,16,32,.28),transparent 62%)}
 .slide-grid .pic .note{position:absolute;left:4%;bottom:12%;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px rgba(0,0,0,.25);font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center}
-.slide-grid .pic .note b{color:var(--em);font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-size:16px;display:block;line-height:1.1}
-.tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-style:italic;font-size:17px;margin-bottom:12px}
+.slide-grid .pic .note b{color:var(--em);font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;display:block;line-height:1.1}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-style:italic;font-size:17px;margin-bottom:12px}
 .tag:before{content:"";width:34px;height:1px;background:var(--gold)}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:15.5px;transition:transform .15s,box-shadow .2s,background .2s;line-height:1.2}
@@ -253,7 +253,7 @@ section{padding:76px 0}
 .head{text-align:center;margin-bottom:38px}
 .head .xmas{color:#5a0a15;font-size:20px;display:inline-flex;align-items:center;gap:12px}
 .head .xmas:before,.head .xmas:after{content:"";width:28px;height:1px;background:var(--gold)}
-.head h2{font-family:"CGBnSerif","Hind Siliguri","Playfair Display",serif;font-weight:700;font-size:clamp(26px,3.4vw,38px);line-height:1.25;margin-top:4px;color:var(--em2)}
+.head h2{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,38px);line-height:1.25;margin-top:4px;color:var(--em2)}
 .head p{color:var(--muted);margin:8px auto 0;max-width:620px}
 @media (max-width:640px){section{padding:54px 0}.head{margin-bottom:28px}}
 
@@ -329,7 +329,7 @@ section{padding:76px 0}
 /* flash */
 .flash{background:linear-gradient(180deg,var(--sand),var(--ivory));padding:56px 0}
 .flash .fh{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-.flash .fh h2{font-family:"CGBnSerif","Hind Siliguri","Playfair Display",serif;font-size:clamp(24px,3vw,34px);display:flex;align-items:center;gap:12px;color:var(--em2);flex-wrap:wrap}
+.flash .fh h2{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:clamp(24px,3vw,34px);display:flex;align-items:center;gap:12px;color:var(--em2);flex-wrap:wrap}
 .flash .fh h2 em{font-style:normal;background:var(--bur);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px;font-weight:600}
 .flash .fh .btn{background:none;color:var(--em);border:1px solid var(--em);padding:10px 20px}
 .hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
@@ -344,17 +344,17 @@ section{padding:76px 0}
 
 /* countdown */
 .count{background:radial-gradient(600px 300px at 50% 0,rgba(138,16,32,.2),transparent 70%),linear-gradient(135deg,var(--bur2),var(--bur));color:#fff;text-align:center}
-.count h2{font-family:"CGBnSerif","Hind Siliguri","Noto Serif Bengali",serif;font-size:clamp(24px,3.2vw,36px);font-weight:700}
+.count h2{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:clamp(24px,3.2vw,36px);font-weight:700}
 .timer{display:flex;justify-content:center;gap:14px;margin:26px 0 22px}
 .timer div{border:1px solid rgba(138,16,32,.5);border-radius:16px;min-width:96px;padding:14px 8px;background:rgba(255,255,255,.06)}
-.timer b{display:block;font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-size:clamp(30px,4vw,46px);line-height:1;color:var(--gold2)}
+.timer b{display:block;font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1;color:var(--gold2)}
 .timer small{font-size:13.5px;opacity:.85;letter-spacing:.3px}
 @media (max-width:520px){.timer{gap:8px}.timer div{min-width:0;flex:1;padding:12px 4px}}
 
 /* reviews */
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .rcard{background:#fff;border-radius:var(--r);padding:22px;border:1px solid #f4f4f4;box-shadow:var(--sh);position:relative}
-.rcard:before{content:"“";position:absolute;right:18px;top:4px;font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-size:64px;color:var(--gold2);line-height:1}
+.rcard:before{content:"“";position:absolute;right:18px;top:4px;font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:64px;color:var(--gold2);line-height:1}
 .rcard p{margin:10px 0;color:#4a433b}
 .rcard small{color:var(--muted)}
 @media (max-width:900px){.rgrid{grid-template-columns:1fr}}
@@ -372,15 +372,15 @@ section{padding:76px 0}
 .cta{background:linear-gradient(135deg,var(--em2),var(--em));color:#fff;border-radius:24px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;overflow:hidden;position:relative}
 .cta:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(138,16,32,.3)}
 .cta .xmas{color:var(--gold2)!important}
-.cta h2{font-family:"CGBnSerif","Hind Siliguri","Noto Serif Bengali",serif;font-size:clamp(24px,3vw,34px);line-height:1.25}
+.cta h2{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.25}
 .cta p{color:rgba(255,255,255,.8);margin:8px 0 18px}
-.cta .ph{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--gold2);display:block;margin-bottom:18px}
+.cta .ph{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--gold2);display:block;margin-bottom:18px}
 .cta img{border-radius:18px;width:100%;max-height:320px;object-fit:cover;position:relative;z-index:1}
 @media (max-width:760px){.cta{grid-template-columns:1fr;padding:28px 22px;text-align:center}.cta .btns{justify-content:center}}
 
 footer{background:var(--em2);color:rgba(255,255,255,.78);padding:56px 0 96px;margin-top:30px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
-footer h3{color:#fff;font-size:17px;margin-bottom:12px;font-family:"CGBnSerif","Playfair Display","Hind Siliguri",serif}
+footer h3{color:#fff;font-size:17px;margin-bottom:12px;font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif}
 footer a{display:block;padding:3px 0}
 footer a:hover{color:var(--gold2)}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:13.5px;opacity:.75;text-align:center}
@@ -426,7 +426,7 @@ footer a:hover{color:var(--gold2)}
 .dpanel{width:min(440px,100%);height:100%;background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s}
 .drawer.open .dpanel{transform:none}
 .dhead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--em);color:#fff}
-.dhead b{font-size:19px;font-family:"CGBnSerif","Hind Siliguri","Noto Serif Bengali",serif}
+.dhead b{font-size:19px;font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif}
 .dhead button{color:#fff;font-size:28px;width:40px;height:40px;line-height:1}
 .dbody{flex:1;overflow:auto;padding:16px 20px}
 .dstep[hidden]{display:none}
@@ -467,9 +467,9 @@ footer a:hover{color:var(--gold2)}
 @media (max-width:420px){header .hbtn{display:none}}
 
 /* ============ LUXE layer: editorial boutique look ============ */
-:root{--serif:"CGBnSerif","Playfair Display","Noto Serif Bengali",Georgia,serif;--r:14px}
+:root{--serif:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;--r:14px}
 body{font-weight:400;letter-spacing:.1px}
-.xmas{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",Georgia,serif}
+.xmas{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif}
 
 /* header */
 .strip{background:#3a0610;font-size:13px}
@@ -528,7 +528,7 @@ header{background:rgba(251,247,240,.96)}
 .trust .wrap{padding:22px 0}
 .trust .wrap>div+div{border-left:1px solid var(--line);padding-left:18px}
 .trust .ti{background:transparent;color:#8a1020;box-shadow:inset 0 0 0 1px rgba(138,16,32,.6)}
-.trust b{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-weight:600;font-size:15.5px;color:var(--em2)}
+.trust b{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-weight:600;font-size:15.5px;color:var(--em2)}
 @media (max-width:900px){.trust .wrap>div+div{border-left:0;padding-left:0}}
 
 /* section heads */
@@ -636,7 +636,7 @@ section{padding:88px 0}
 /* footer */
 footer{background:#3a0610;border-top:3px solid transparent;border-image:linear-gradient(90deg,transparent,var(--gold),transparent) 1}
 footer h3{font-weight:600;letter-spacing:.3px;color:var(--gold2)}
-footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-size:26px;color:#fff}
+footer .fbrand{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:26px;color:#fff}
 .paychips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .paychips span{border:1px solid rgba(138,16,32,.35);color:var(--gold2);border-radius:6px;padding:4px 10px;font-size:12.5px;letter-spacing:.3px}
 .fab{background:#c8102e!important}
@@ -690,7 +690,7 @@ footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","
 .hero .slide-grid>div:first-child{max-width:52%!important;margin:0!important;text-align:left;align-self:flex-start}
 .hero .tag{font-family:"CGBn","Poppins","Hind Siliguri",sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:2px;font-size:14px;font-weight:600;color:var(--gold2);margin-bottom:12px}
 .hero .tag:before{display:none}
-.hero .slide-grid h1,.hero .slide-grid h2{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali",serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:clamp(34px,5.4vw,72px);line-height:1.02;text-shadow:0 6px 30px rgba(0,0,0,.3)}
+.hero .slide-grid h1,.hero .slide-grid h2{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:clamp(34px,5.4vw,72px);line-height:1.02;text-shadow:0 6px 30px rgba(0,0,0,.3)}
 .hero .pill{display:inline-block;margin-top:18px;background:#fff;color:var(--em);font-family:"CGBn","Poppins","Hind Siliguri",sans-serif;font-weight:700;font-size:13px;letter-spacing:.8px;text-transform:uppercase;border-radius:999px;padding:7px 16px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .hero .slide-grid p{display:block!important;font-size:16px;margin:16px 0 22px;color:rgba(255,255,255,.85);max-width:420px}
 .hero .dots{bottom:18px!important}
@@ -716,7 +716,7 @@ footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","
 .cats .cat:nth-child(6n+1){--tc:#8a1020}.cats .cat:nth-child(6n+2){--tc:#8a1020}.cats .cat:nth-child(6n+3){--tc:#8a1020}
 .cats .cat:nth-child(6n+4){--tc:#5a0a15}.cats .cat:nth-child(6n+5){--tc:#8a1020}.cats .cat:nth-child(6n+6){--tc:#a3182b}
 .cat{text-align:center}
-.cat .cn{justify-self:center;text-align:center;margin:0 8px 52px!important;font-family:"CGBnSerif","Hind Siliguri","Playfair Display",sans-serif;font-weight:700}
+.cat .cn{justify-self:center;text-align:center;margin:0 8px 52px!important;font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-weight:700}
 .cat>small{justify-self:center;margin:0 0 12px!important}
 .cat .c{border-radius:16px;box-shadow:0 10px 24px rgba(90,10,21,.16)}
 @media (max-width:760px){
@@ -798,7 +798,7 @@ body.r-product .pview{display:block}
 body.r-page .homehead{display:none}
 .phead:empty{display:none}
 .phead{text-align:center;padding:8px 0 22px;animation:cgUp .5s ease both}
-.phead h1{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali",serif;font-size:clamp(30px,4vw,46px);color:var(--em2);line-height:1.15;margin:6px 0 4px}
+.phead h1{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:clamp(30px,4vw,46px);color:var(--em2);line-height:1.15;margin:6px 0 4px}
 .phead p{color:var(--muted);font-size:15px}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:13.5px;color:var(--muted)}
 .crumb a{color:var(--em2);text-decoration:none;font-weight:600}.crumb a:hover{text-decoration:underline}
@@ -815,7 +815,7 @@ body.r-shop #products{padding-top:30px!important;min-height:70vh}
 .pvimg .thumbs img{width:70px;height:70px;border-radius:12px}
 .pvt{display:flex;flex-direction:column;gap:12px;padding-top:4px}
 .pvt>*{flex-shrink:0}
-.pvt .pvh{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali",serif;font-size:clamp(28px,3.2vw,40px);line-height:1.15;color:var(--em2);font-weight:700}
+.pvt .pvh{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-size:clamp(28px,3.2vw,40px);line-height:1.15;color:var(--em2);font-weight:700}
 .pvt .price,.pvt .ask{font-size:22px}
 .pvt .order{display:flex;gap:10px;flex-wrap:wrap}
 .pvt .order .btn{min-height:50px;flex:1;justify-content:center}
@@ -842,7 +842,7 @@ body.r-shop #products{padding-top:30px!important;min-height:70vh}
 .pbin{position:relative;z-index:1;padding:30px 36px;color:#fff;max-width:640px}
 .pban .crumb{justify-content:flex-start;color:rgba(255,255,255,.7);margin-bottom:14px}
 .pban .crumb a{color:#ffffff}.pban .crumb b{color:#fff}
-.pkick{display:block;font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-style:italic;color:#e0263f;font-size:17px}
+.pkick{display:block;font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif;font-style:italic;color:#e0263f;font-size:17px}
 .pban h1{color:#fff;margin:2px 0 6px;font-size:clamp(32px,4.4vw,52px)}
 .pban p{color:rgba(255,255,255,.88);font-size:15.5px}
 .pcount{display:inline-block;margin-top:14px;background:#fff;color:#8a1020;font-weight:700;font-size:13px;padding:6px 14px;border-radius:30px}
@@ -996,6 +996,35 @@ section,.trust,#reviews,#how,#contact{background-color:#fff}
 .tabbar{background:rgba(255,255,255,.98)!important}
 .pvt .price s{display:inline!important;margin-left:8px!important;font-size:.62em}
 .price s{color:#999!important}
+/* ===== Dec 10d: big-shop layout (clean sans headings, see-all, uniform white cards) ===== */
+.head{text-align:left!important;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:16px;margin:0 0 22px!important;padding-bottom:14px;border-bottom:1px solid #eee;max-width:none!important}
+.head .xmas{display:none!important}
+.head h2{grid-column:1;font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif!important;font-weight:700!important;font-size:clamp(21px,2.4vw,28px)!important;line-height:1.3;color:#1f1b17!important;margin:0!important}
+#cats .head h2:after{display:none!important}
+.head p{grid-column:1;margin:4px 0 0!important;font-size:14px!important;color:#777!important;font-weight:400!important;max-width:none!important}
+.head .seeall{grid-column:2;grid-row:1/span 2;align-self:end;color:#c8102e;font-weight:600;font-size:14.5px;white-space:nowrap;padding:6px 0}
+.head .seeall:hover{text-decoration:underline}
+section.sec,#cats,#trees,#products,#reviews,#how,#contact{padding-top:44px!important;padding-bottom:44px!important}
+@media (max-width:760px){section.sec,#cats,#trees,#products,#reviews,#how,#contact{padding-top:30px!important;padding-bottom:30px!important}.head{margin-bottom:16px!important;padding-bottom:10px}.head p{font-size:13px!important}}
+/* cards */
+.card{background:#fff!important;border:1px solid #eee!important;border-radius:14px!important;overflow:hidden!important;box-shadow:none!important;transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:0 12px 30px rgba(0,0,0,.08)!important;transform:translateY(-2px)}
+.card .img{aspect-ratio:1/1!important;border-radius:0!important;background:#f6f6f6!important}
+.card .body{padding:12px 12px 14px!important}
+.card h3{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif!important;font-weight:600!important;font-size:15px!important;line-height:1.35!important;color:#1f1b17!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.card .desc{display:none!important}
+.card .price{font-family:"CGBn","Poppins",sans-serif!important;font-weight:700!important;color:#c8102e!important;font-size:16px}
+.card .price.ask{font-size:13.5px!important;font-weight:600!important}
+@media (max-width:600px){.card .body{padding:10px 9px 12px!important}.card h3{font-size:13.5px!important}.card .price{font-size:15px}}
+.trees .card{border:1px solid #eee!important}
+/* titles everywhere in one clean family */
+.pvt h1,.pv h1,.pban h1,.cta h2,.count h2,footer h3,footer .fbrand{font-family:"CGBn","Poppins","Noto Sans Bengali",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:0!important}
+.pvt h1,.pv h1{font-size:clamp(24px,3vw,32px)!important;color:#1f1b17!important;line-height:1.25!important}
+.cta .ph{font-family:"Poppins","CGBn",sans-serif!important;font-weight:700!important}
+.trust{border-top:1px solid #eee;border-bottom:1px solid #eee}
+.xmas,.pkick{display:none!important}
+.hero .slide-grid h1,.hero .slide-grid h2{font-family:"Poppins","CGBn",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.3px!important}
+.brand b{font-family:"Playfair Display","CGBn",Georgia,serif!important}
 </style>
 </head>
 <body>
@@ -1084,7 +1113,7 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 
 <section class="trees" id="trees">
  <div class="wrap">
-  <div class="head"><span class="xmas">Christmas trees</span><?= $T('cms_trees_title', 'h2') ?><?= $T('cms_trees_sub', 'p') ?></div>
+  <div class="head"><span class="xmas">Christmas trees</span><?= $T('cms_trees_title', 'h2') ?><?= $T('cms_trees_sub', 'p') ?><a class="seeall" href="#shop/tree"><?= bi('সব দেখুন', 'See all') ?> &rarr;</a></div>
   <div class="grid" id="tgrid"></div>
  </div>
 </section>
