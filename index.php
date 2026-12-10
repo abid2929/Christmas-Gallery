@@ -140,7 +140,7 @@ fbq('init','<?= $pixel ?>');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=<?= $pixel ?>&ev=PageView&noscript=1"></noscript>
 <?php endif; ?>
 <style>
-:root{--em:#8a1020;--em2:#5a0a15;--em3:#a3182b;--bur:#8c1a2b;--bur2:#6b1220;--gold:#a3182b;--gold2:#8a1020;--ivory:#fbf7f0;--sand:#f4f4f4;--ink:#1f1b17;--muted:#6f675d;--line:#f4f4f4;--card:#fff;--r:16px;--sh:0 1px 2px rgba(31,27,23,.05),0 10px 30px rgba(31,27,23,.07)}
+:root{--em:#8a1020;--em2:#5a0a15;--em3:#a3182b;--bur:#8c1a2b;--bur2:#6b1220;--gold:#a3182b;--gold2:#8a1020;--ivory:#fdeced;--sand:#f4f4f4;--ink:#1f1b17;--muted:#6f675d;--line:#f4f4f4;--card:#fff;--r:16px;--sh:0 1px 2px rgba(31,27,23,.05),0 10px 30px rgba(31,27,23,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:"CGBn","Hind Siliguri","Poppins",system-ui,sans-serif;color:var(--ink);background:var(--ivory);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -307,7 +307,7 @@ section{padding:76px 0}
 .qty span{min-width:24px;text-align:center;font-weight:700}
 .order{display:flex;gap:8px}
 .order .btn{flex:1;padding:11px 12px;font-size:14.5px}
-.order .btn-wa.btn-sq{background:#fff;color:#1fae54;border:1px solid #cfe9d8}
+.order .btn-wa.btn-sq{background:#fff;color:#1fae54;border:1px solid #fdeced}
 .stars{color:#c8102e;letter-spacing:1px;font-size:14px}.stars i{font-style:normal;color:#f4f4f4}
 .rc{font-size:13px;color:var(--muted);display:flex;gap:5px;align-items:center}
 .opts{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -394,7 +394,7 @@ footer a:hover{color:var(--gold2)}
 .mbox{background:#fff;border-radius:22px;max-width:900px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;max-height:92vh;position:relative}
 .mbox .mi{background:var(--sand);display:flex;flex-direction:column;justify-content:center;position:relative}
 .mbox .mi>img{width:100%;flex:1;min-height:0;height:100%;object-fit:cover}
-.ptag{align-self:flex-start;background:#e9f2ec;color:var(--em);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.ptag{align-self:flex-start;background:#fdeced;color:var(--em);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
 .mbox .mt{padding:28px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .mbox .mt>*{flex-shrink:0}
 .mbox h3{font-family:"CGBn","Poppins","Hind Siliguri",sans-serif;font-size:23px;line-height:1.3;font-weight:600}
@@ -456,7 +456,7 @@ footer a:hover{color:var(--gold2)}
 .paybox b{font-family:"CGBn",Poppins,"Hind Siliguri",sans-serif;font-size:17px}
 .err{color:#b4232f;font-weight:600;min-height:20px;margin-top:8px;font-size:14.5px}
 .done{text-align:center;padding:30px 4px}
-.done .ok{width:76px;height:76px;border-radius:50%;background:#e6f3ec;color:var(--em);display:grid;place-items:center;margin:0 auto 14px;font-size:40px}
+.done .ok{width:76px;height:76px;border-radius:50%;background:#fdeced;color:var(--em);display:grid;place-items:center;margin:0 auto 14px;font-size:40px}
 .done h3{font-size:22px}.done p{color:var(--muted);margin:8px 0}
 .done .code{font-family:"CGBn",Poppins,"Hind Siliguri",sans-serif;font-weight:700;font-size:26px;color:var(--bur)}
 .done .btn{width:100%;margin-top:10px}
@@ -602,12 +602,12 @@ section{padding:88px 0}
 .trees .card .opts,.trees .card .lowq{color:rgba(138,16,32,.85)}
 .trees .card .btn-cart{color:var(--gold2);border-color:rgba(138,16,32,.6)}
 .trees .card .btn-cart:hover{background:var(--gold2);color:#1f1608}
-.trees .card .order .btn-wa.btn-sq{border-color:rgba(255,255,255,.25);color:#6ee7a0}
-.trees .card .order .btn-wa:not(.btn-sq){color:#6ee7a0;border-color:rgba(110,231,160,.45)}
+.trees .card .order .btn-wa.btn-sq{border-color:rgba(255,255,255,.25);color:#ffffff}
+.trees .card .order .btn-wa:not(.btn-sq){color:#ffffff;border-color:rgba(255,255,255,.45)}
 .trees .card .img{background:#5a0a15}
 
 /* countdown */
-.count{background:radial-gradient(700px 320px at 50% 0,rgba(138,16,32,.16),transparent 70%),linear-gradient(135deg,#071f17,#0f3d2e 60%,#0b2c21)}
+.count{background:radial-gradient(700px 320px at 50% 0,rgba(138,16,32,.16),transparent 70%),linear-gradient(135deg,#ffffff,#8a1020 60%,#ffffff)}
 .timer div{border-radius:10px;background:rgba(0,0,0,.12)}
 .timer b{font-weight:500}
 
@@ -639,7 +639,7 @@ footer h3{font-weight:600;letter-spacing:.3px;color:var(--gold2)}
 footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","Hind Siliguri",serif;font-size:26px;color:#fff}
 .paychips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .paychips span{border:1px solid rgba(138,16,32,.35);color:var(--gold2);border-radius:6px;padding:4px 10px;font-size:12.5px;letter-spacing:.3px}
-.fab{background:#128c4a!important}
+.fab{background:#c8102e!important}
 @media (max-width:520px){.brand b{font-size:18px}.brand .tree-ic{width:36px;height:36px}.nav{padding:10px 0}}
 @media (max-width:360px){.brand b{font-size:16px}.lang{padding:0 9px}}
 .trees .head .xmas{color:var(--gold2)}.trees .head .xmas:before,.trees .head .xmas:after{background:var(--gold2)}.trees .head p{color:rgba(255,255,255,.82)}.trees .card .opts,.trees .card .lowq{color:var(--gold2)}
@@ -713,8 +713,8 @@ footer .fbrand{font-family:"CGBnSerif","Playfair Display","Noto Serif Bengali","
 #cats .head{margin-bottom:22px}
 #cats .head h2:after{content:"";display:block;width:44px;height:3px;background:var(--em);margin:10px auto 0;border-radius:2px}
 .cat .c:after{background:linear-gradient(0deg,var(--tc,#8a1020) 0,color-mix(in srgb,var(--tc,#8a1020) 70%,transparent) 26%,transparent 58%)!important}
-.cats .cat:nth-child(6n+1){--tc:#8a1020}.cats .cat:nth-child(6n+2){--tc:#0f3d2e}.cats .cat:nth-child(6n+3){--tc:#8a1020}
-.cats .cat:nth-child(6n+4){--tc:#5a0a15}.cats .cat:nth-child(6n+5){--tc:#14532d}.cats .cat:nth-child(6n+6){--tc:#a3182b}
+.cats .cat:nth-child(6n+1){--tc:#8a1020}.cats .cat:nth-child(6n+2){--tc:#8a1020}.cats .cat:nth-child(6n+3){--tc:#8a1020}
+.cats .cat:nth-child(6n+4){--tc:#5a0a15}.cats .cat:nth-child(6n+5){--tc:#8a1020}.cats .cat:nth-child(6n+6){--tc:#a3182b}
 .cat{text-align:center}
 .cat .cn{justify-self:center;text-align:center;margin:0 8px 52px!important;font-family:"CGBnSerif","Hind Siliguri","Playfair Display",sans-serif;font-weight:700}
 .cat>small{justify-self:center;margin:0 0 12px!important}
@@ -751,11 +751,11 @@ header .nav{animation:cgDown .7s cubic-bezier(.2,.7,.2,1) both}
 
 
 /* WhatsApp real brand colour everywhere (owner Nov 25) */
-.fab,.fab:hover{background:#25D366!important;color:#fff!important}
-.btn-wa:not(.btn-sq),#mt .btn-wa,.hero .btn-wa{background:#25D366!important;color:#fff!important;border:0!important;font-weight:600}
+.fab,.fab:hover{background:#c8102e!important;color:#fff!important}
+.btn-wa:not(.btn-sq),#mt .btn-wa,.hero .btn-wa{background:#c8102e!important;color:#fff!important;border:0!important;font-weight:600}
 .btn-wa:not(.btn-sq):hover{background:#1ebe5b!important}
-.btn-wa.btn-sq{background:#25D366!important;color:#fff!important;border:0!important}
-.hbtn{border-color:#25D366;color:#128c4a}.hbtn:hover{background:#25D366;color:#fff;border-color:#25D366}
+.btn-wa.btn-sq{background:#c8102e!important;color:#fff!important;border:0!important}
+.hbtn{border-color:#c8102e;color:#c8102e}.hbtn:hover{background:#c8102e;color:#fff;border-color:#c8102e}
 /* wishlist heart on cards */
 .card .img{position:relative}
 .wish{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .2s}
@@ -774,8 +774,8 @@ header .nav{animation:cgDown .7s cubic-bezier(.2,.7,.2,1) both}
  .tabbar a.on,.tabbar a:active{color:#8a1020}
  .tabbar a.on:before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:0 0 3px 3px;background:#c8102e}
  .tabbar i{position:absolute;top:-3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#8a1020;color:#fff;font-size:10px;font-style:normal;display:none;place-items:center;line-height:1}
- .tabbar .tb-wa{color:#0f7a3a}
- .tabbar .tb-wa svg{width:30px;height:30px;padding:5px;margin-top:-4px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 4px 12px rgba(37,211,102,.45)}
+ .tabbar .tb-wa{color:#c8102e}
+ .tabbar .tb-wa svg{width:30px;height:30px;padding:5px;margin-top:-4px;border-radius:50%;background:#c8102e;color:#fff;box-shadow:0 4px 12px rgba(37,211,102,.45)}
  .fab{display:none!important}
  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 }
@@ -873,8 +873,8 @@ body.r-shop #products{padding-top:22px!important}
 #pgrid .card,#tgrid .card,.trees .card{content-visibility:auto;contain-intrinsic-height:auto 360px}
 
 /* highlight badges (Dec 3) */
-.badges{gap:5px}.badge.fd{background:#1f7a46;color:#fff}.badge.hl{background:#a3182b;color:#2b1a08}
-.hlrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.hlc{display:inline-flex;align-items:center;gap:6px;background:#f4f4f4;border:1px solid #e0e0e0;color:#5a0a15;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}.hlc.fd{background:#e9f6ee;border-color:#b9e0c7;color:#1f6b3f}
+.badges{gap:5px}.badge.fd{background:#c8102e;color:#fff}.badge.hl{background:#a3182b;color:#2b1a08}
+.hlrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.hlc{display:inline-flex;align-items:center;gap:6px;background:#f4f4f4;border:1px solid #e0e0e0;color:#5a0a15;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}.hlc.fd{background:#fdeced;border-color:#b9e0c7;color:#1f6b3f}
 @media (max-width:520px){.badge{font-size:10px;padding:3px 8px;letter-spacing:.3px}}
 
 /* tagline in Bangla, Shuvo bhai (Dec 3) + very small phones */
@@ -885,7 +885,7 @@ body.r-shop #products{padding-top:22px!important}
 /* empty shop (Dec 3): hide empty sections, friendly message */
 #trees.nohas{display:none!important}
 body.noprod .fbar,body.noprod #flash{display:none!important}
-.noitems{grid-column:1/-1;text-align:center;padding:38px 18px;background:#fffaf2;border:1px dashed #e0e0e0;border-radius:18px;color:#5a0a15;font-size:16px;line-height:1.7}
+.noitems{grid-column:1/-1;text-align:center;padding:38px 18px;background:#fff7f7;border:1px dashed #e0e0e0;border-radius:18px;color:#5a0a15;font-size:16px;line-height:1.7}
 body.notree a[href="#trees"]{display:none!important}
 
 /* Bangla must never be letter-spaced (it breaks joined letters) - Dec 3 */
@@ -902,7 +902,7 @@ button,input,select,textarea,option{font-family:inherit}
 .details2 .spec{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(138,16,32,.14);border-radius:14px;overflow:hidden;background:#fff}
 .details2 .spec th,.details2 .spec td{padding:11px 14px;text-align:left;vertical-align:top;font-size:15px;line-height:1.55;border-bottom:1px solid rgba(138,16,32,.08)}
 .details2 .spec tr:last-child th,.details2 .spec tr:last-child td{border-bottom:0}
-.details2 .spec th{width:38%;background:#fbf4ec;color:#7a1020;font-weight:600}
+.details2 .spec th{width:38%;background:#fdeced;color:#7a1020;font-weight:600}
 .details2 .spec td{color:#2a1a1a}
 .details2 .feat{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .details2 .feat li{position:relative;padding:11px 14px 11px 42px;background:#fff;border:1px solid rgba(138,16,32,.22);border-radius:12px;line-height:1.6;font-size:15px}
@@ -931,7 +931,7 @@ header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #eee}
 .trees .card .opts,.trees .card .lowq{color:#666!important}
 .trees .card .btn-cart{color:#c8102e!important;border-color:#c8102e!important}
 .trees .card .btn-cart:hover{background:#c8102e!important;color:#fff!important}
-.trees .card .order .btn-wa,.trees .card .order .btn-wa.btn-sq{color:#fff!important;background:#25D366!important;border-color:#25D366!important}
+.trees .card .order .btn-wa,.trees .card .order .btn-wa.btn-sq{color:#fff!important;background:#c8102e!important;border-color:#c8102e!important}
 .count{background:#fff5f5!important;color:#1f1b17!important;border-top:1px solid #f6dfe2;border-bottom:1px solid #f6dfe2}
 .count h2{color:#1f1b17!important}
 .count *{text-shadow:none!important}
@@ -939,7 +939,7 @@ header{background:rgba(255,255,255,.97)!important;border-bottom:1px solid #eee}
 .cta h2{color:#1f1b17!important}
 .cta p{color:#555!important}
 .cta .xmas,.cta .ph{color:#c8102e!important}
-.cta .btn-wa{background:#25D366!important;color:#fff!important;border:0!important}
+.cta .btn-wa{background:#c8102e!important;color:#fff!important;border:0!important}
 footer{background:#f7f7f7!important;color:#444!important;border-top:1px solid #e6e6e6!important;border-image:none!important}
 footer h3,footer .fbrand{color:#1f1b17!important}
 footer a{color:#444}
@@ -960,6 +960,23 @@ footer .copy,footer small,footer p{color:#555}
 @media (max-width:600px){.pban:after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.9) 60%,rgba(255,255,255,.55) 100%)!important}}
 .pban .pkick{color:#c8102e!important}
 .pban .pcount{background:#c8102e!important;color:#fff!important}
+/* Dec 10b: ONLY Christmas red + white */
+.cats .cat{--tc:#8a1020!important}
+.btn-wa,.fab,.tb-wa .ic,.hero .btn-wa,.cta .btn-wa{background:#c8102e!important;color:#fff!important;border-color:#c8102e!important}
+.btn-call{background:#fff!important;color:#c8102e!important;border:1.5px solid #c8102e!important}
+.hbtn{color:#c8102e!important;border-color:#c8102e!important}.hbtn svg,.hbtn path{fill:currentColor}
+.tb-wa,.tb-wa span{color:#c8102e!important}
+.sig .sg-i{background:#c8102e!important}
+.size,.card .size{background:rgba(255,255,255,.94)!important;color:#8a1020!important;border:1px solid #f3c9cd}
+.badge.nw{background:#c8102e!important;color:#fff!important}
+.arrow{background:rgba(255,255,255,.92)!important;color:#8a1020!important;border:1px solid #eee}
+.chip.on,button.chip.on{background:#c8102e!important;border-color:#c8102e!important;color:#fff!important}
+.toast{background:#1f1b17!important}
+.dhead{background:#c8102e!important}
+.xmas,.head .xmas,.pkick{color:#c8102e!important}
+.head h2,h2,h3{color:#1f1b17}
+.count{background:#fff!important}.count *{color:#1f1b17}.count .num,.count b,.count strong{color:#c8102e!important}
+.count .box,.count .cd>div{background:#fff!important;border:1px solid #f3c9cd!important}
 </style>
 </head>
 <body>
