@@ -874,7 +874,7 @@ body.r-shop #products{padding-top:22px!important}
 
 /* highlight badges (Dec 3) */
 .badges{gap:5px}.badge.fd{background:#c8102e;color:#fff}.badge.hl{background:#a3182b;color:#2b1a08}
-.hlrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.hlc{display:inline-flex;align-items:center;gap:6px;background:#f4f4f4;border:1px solid #e0e0e0;color:#5a0a15;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}.hlc.fd{background:#fdeced;border-color:#b9e0c7;color:#1f6b3f}
+.hlrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.hlc{display:inline-flex;align-items:center;gap:6px;background:#f4f4f4;border:1px solid #e0e0e0;color:#5a0a15;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}.hlc.fd{background:#fff;border-color:#f3c9cd;color:#c8102e}
 @media (max-width:520px){.badge{font-size:10px;padding:3px 8px;letter-spacing:.3px}}
 
 /* tagline in Bangla, Shuvo bhai (Dec 3) + very small phones */
@@ -977,6 +977,25 @@ footer .copy,footer small,footer p{color:#555}
 .head h2,h2,h3{color:#1f1b17}
 .count{background:#fff!important}.count *{color:#1f1b17}.count .num,.count b,.count strong{color:#c8102e!important}
 .count .box,.count .cd>div{background:#fff!important;border:1px solid #f3c9cd!important}
+/* Dec 10c: clean category tiles (no muddy overlay), pure white boxes */
+.cat{display:flex!important;flex-direction:column;align-items:stretch;background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.cat .c{border-radius:0!important;box-shadow:none!important;background:#fff!important;aspect-ratio:1/1!important}
+.cat .c:after{display:none!important}
+.cat .cn{grid-area:auto!important;position:static!important;align-self:auto!important;margin:8px 6px 0!important;color:#1f1b17!important;text-shadow:none!important;font-size:15px}
+.cat small{position:static!important;display:block;margin:2px 6px 10px!important;background:none!important;color:#c8102e!important;font-weight:600;font-size:12.5px;padding:0!important;border:0!important}
+@media (max-width:600px){.cat .cn{font-size:13px}.cat small{font-size:11.5px}}
+.cta,.count{background:#fff!important;border-color:#eee!important}
+.cta:after{display:none!important}
+section,.trust,#reviews,#how,#contact{background-color:#fff}
+.brand .lm{height:44px!important;width:44px!important;filter:drop-shadow(0 4px 8px rgba(200,16,46,.22))!important}
+.brand b{font-family:"Playfair Display","CGBnSerif",Georgia,serif!important;color:#1f1b17!important;font-weight:700!important;letter-spacing:.2px}
+.brand b em{font-style:italic;color:#c8102e;font-weight:600}
+.brand small{color:#888!important;font-weight:400!important}
+@media (max-width:520px){.brand .lm{height:36px!important;width:36px!important}}
+@media (max-width:360px){.brand .lm{height:30px!important;width:30px!important}}
+.tabbar{background:rgba(255,255,255,.98)!important}
+.pvt .price s{display:inline!important;margin-left:8px!important;font-size:.62em}
+.price s{color:#999!important}
 </style>
 </head>
 <body>
@@ -986,9 +1005,9 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 <header>
  <div class="wrap nav">
   <a class="brand" href="#top">
-   <svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80"><defs><linearGradient id="cgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0263f"/><stop offset="1" stop-color="#8a1020"/></linearGradient></defs><path fill="url(#cgg)" d="M32 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L32 16.3l-5 2.8 1.2-5.5-4.2-3.8 5.6-.6z"/><path fill="url(#cgg)" d="M32 20L18 38h7L13 53h8L6 70h52L43 53h8L39 38h7z"/><rect x="28" y="70" width="8" height="8" rx="1.5" fill="#8a1020"/><circle cx="27" cy="45" r="2.2" fill="#a01a2e"/><circle cx="38" cy="58" r="2.2" fill="#a01a2e"/><circle cx="24" cy="63" r="2.2" fill="#fff"/><circle cx="35" cy="33" r="1.8" fill="#fff"/></svg>
+   <svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#c8102e"/><g transform="translate(12.5 7) scale(.61)"><path fill="#fff" d="M32 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L32 16.3l-5 2.8 1.2-5.5-4.2-3.8 5.6-.6z"/><path fill="#fff" d="M32 20L18 38h7L13 53h8L6 70h52L43 53h8L39 38h7z"/><rect x="28" y="70" width="8" height="8" rx="1.5" fill="#fff"/><circle cx="27" cy="45" r="2.4" fill="#c8102e"/><circle cx="38" cy="58" r="2.4" fill="#c8102e"/><circle cx="35" cy="33" r="2" fill="#c8102e"/></g></svg>
 
-   <span><b><?= h($store) ?></b><small><?= $T('store_tagline') ?></small></span>
+   <span><b><?= str_replace('Gallery', '<em>Gallery</em>', h($store)) ?></b><small><?= $T('store_tagline') ?></small></span>
   </a>
   <nav class="menu" id="menu">
    <?= bi('হোম', 'Home', 'a', ' href="#top"') ?>
