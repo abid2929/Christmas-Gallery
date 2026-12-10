@@ -113,23 +113,23 @@ $base = defined('CG_BASE') ? CG_BASE : (((!empty($_SERVER['HTTPS']) && $_SERVER[
 <link rel="icon" type="image/png" sizes="192x192" href="<?= h($base) ?>img/icon-192.png">
 <link rel="apple-touch-icon" href="<?= h($base) ?>img/icon-180.png">
 <link rel="manifest" href="<?= h($base) ?>manifest.webmanifest">
-<style>@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:400;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-400.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+<style>@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:400;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-400.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
 @font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:400;font-display:swap;src:url(<?= h($base) ?>fonts/hind-siliguri-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-500.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-500.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
 @font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/hind-siliguri-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-600.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-600.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
 @font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/hind-siliguri-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:700;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-700.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:700;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-700.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
 @font-face{font-family:'Hind Siliguri';font-style:normal;font-weight:700;font-display:swap;src:url(<?= h($base) ?>fonts/hind-siliguri-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Noto Serif Bengali';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/noto-serif-bengali-500.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
 @font-face{font-family:'Noto Serif Bengali';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/noto-serif-bengali-600.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
-@font-face{font-family:'CGBn';font-style:normal;font-weight:400;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-400.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
-@font-face{font-family:'CGBn';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-500.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
-@font-face{font-family:'CGBn';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-600.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
-@font-face{font-family:'CGBn';font-style:normal;font-weight:700;font-display:swap;src:url(<?= h($base) ?>fonts/noto-sans-bengali-700.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}@font-face{font-family:'CGBn';font-style:normal;font-weight:400;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-400.woff2) format('woff2');unicode-range:U+09E6-09EF}@font-face{font-family:'CGBn';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-500.woff2) format('woff2');unicode-range:U+09E6-09EF}@font-face{font-family:'CGBn';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-600.woff2) format('woff2');unicode-range:U+09E6-09EF}@font-face{font-family:'CGBn';font-style:normal;font-weight:700;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-700.woff2) format('woff2');unicode-range:U+09E6-09EF}
+@font-face{font-family:'CGBn';font-style:normal;font-weight:400;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-400.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:'CGBn';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-500.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:'CGBn';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-600.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:'CGBn';font-style:normal;font-weight:700;font-display:swap;src:url(<?= h($base) ?>fonts/anek-bangla-700.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}@font-face{font-family:'CGBn';font-style:normal;font-weight:400;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-400.woff2) format('woff2');unicode-range:U+09E6-09EF}@font-face{font-family:'CGBn';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-500.woff2) format('woff2');unicode-range:U+09E6-09EF}@font-face{font-family:'CGBn';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-600.woff2) format('woff2');unicode-range:U+09E6-09EF}@font-face{font-family:'CGBn';font-style:normal;font-weight:700;font-display:swap;src:url(<?= h($base) ?>fonts/bn-digits-700.woff2) format('woff2');unicode-range:U+09E6-09EF}
 @font-face{font-family:'CGBnSerif';font-style:normal;font-weight:500;font-display:swap;src:url(<?= h($base) ?>fonts/noto-serif-bengali-500.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
 @font-face{font-family:'CGBnSerif';font-style:normal;font-weight:600;font-display:swap;src:url(<?= h($base) ?>fonts/noto-serif-bengali-600.woff2) format('woff2');unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}</style>
-<link rel="preload" as="font" type="font/woff2" href="<?= h($base) ?>fonts/noto-sans-bengali-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="<?= h($base) ?>fonts/anek-bangla-400.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@500;600;700&display=swap"></noscript>
@@ -1055,6 +1055,68 @@ footer h3,footer .fbrand{color:#111!important}footer a{color:#333!important}
 .trust b,.trust h4,.trust strong,.trust .t b{color:#111!important}
 .trust svg{color:#c8102e}
 .pvt h1,.pv h1{color:#111!important}
+/* Dec 10f: WhatsApp tab like other tabs (no red circle) */
+.tabbar .tb-wa,.tabbar .tb-wa span{color:inherit!important}
+.tabbar .tb-wa svg,.tb-wa .ic{background:none!important;box-shadow:none!important;padding:0!important;margin-top:0!important;width:24px!important;height:24px!important;color:inherit!important;border-radius:0!important}
+.fab,.fab:hover{background:#111!important;color:#fff!important;box-shadow:0 8px 20px rgba(0,0,0,.2)!important}
+/* Dec 10g: stylish wordmark, no tagline, plain language switch */
+.brand .wm{display:flex;flex-direction:column;line-height:1}
+.brand .wm b{font-family:"Poppins","CGBn",sans-serif!important;font-weight:700!important;font-size:19px!important;letter-spacing:3.5px!important;text-transform:uppercase;color:#111!important}
+.brand .wm i{font-family:"Poppins","CGBn",sans-serif;font-style:normal;font-weight:500;font-size:10.5px;letter-spacing:7.4px;text-transform:uppercase;color:#c8102e;margin-top:5px}
+@media (max-width:520px){.brand .wm b{font-size:16px!important;letter-spacing:2.6px!important}.brand .wm i{font-size:9px;letter-spacing:6px;margin-top:4px}}
+@media (max-width:360px){.brand .wm b{font-size:14px!important;letter-spacing:2px!important}.brand .wm i{letter-spacing:4.6px}}
+.brand small{display:none!important}
+.lang{border:0!important;background:none!important;color:#111!important;font-weight:600!important;padding:0 6px!important;text-decoration:underline;text-underline-offset:4px;font-size:13px!important}
+.lang svg{display:none!important}
+.cartbtn,.burger{border:0!important;background:none!important;color:#111!important}
+/* phone banner: photo card on top, text below */
+@media (max-width:760px){
+.hero .slide-grid{display:flex!important;flex-direction:column!important;aspect-ratio:auto!important;min-height:0!important;padding:14px 0 34px!important}
+.hero .slide-grid .pic{position:relative!important;inset:auto!important;width:100%!important;aspect-ratio:16/11!important;order:-1!important;border-radius:18px;overflow:hidden;margin:0 0 16px!important}
+.hero .slide-grid .pic img{-webkit-mask-image:none!important;mask-image:none!important;object-position:center!important}
+.hero .slide-grid>div:first-child{max-width:100%!important;text-align:left}
+.hero .slide-grid h1,.hero .slide-grid h2{font-size:28px!important;line-height:1.1!important}
+.hero .slide-grid p{display:block!important;font-size:14px!important;margin:8px 0 0!important}
+.hero .pill{margin-top:12px!important}
+.hero .slide-grid .btns{margin-top:14px!important;gap:10px!important}
+.hero .slide-grid .btns .btn-gold{background:#c8102e!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:11px 18px!important}
+.hero .dots{bottom:10px!important}
+.hero .arrow{display:none!important}
+}
+/* categories: round photos like big shops */
+.cat{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;align-items:center!important}
+.cat .c{aspect-ratio:1/1!important;width:100%;max-width:150px;border-radius:50%!important;margin:0 auto!important;box-shadow:0 0 0 1px #eee,0 6px 16px rgba(0,0,0,.08)!important;overflow:hidden}
+.cat:hover .c{box-shadow:0 0 0 2px #c8102e,0 6px 16px rgba(0,0,0,.1)!important}
+.cat .cn{text-align:center!important;margin:10px 2px 0!important;font-size:14.5px}
+.cat small{text-align:center;margin:2px 0 0!important}
+@media (max-width:600px){.cat .c{max-width:96px}.cat .cn{font-size:13px}}
+/* ===== Dec 10h: PREMIUM LUXURY pass ===== */
+.card{border:0!important;border-radius:0!important;background:transparent!important}
+.card:hover{box-shadow:none!important;transform:none}
+.card .img{aspect-ratio:4/5!important;border-radius:6px!important;background:#f4f4f4!important}
+.card .img img{width:100%;height:100%;object-fit:cover!important;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img img{transform:scale(1.04)}
+.card .body{padding:12px 2px 6px!important;cursor:pointer}
+.card .order{display:none!important}
+.card h3{font-size:14.5px!important;font-weight:500!important;min-height:0}
+.card .price{font-size:15px!important;margin-top:2px}
+.card .opts,.card .lowq,.card .rc{font-size:12px!important;color:#888!important}
+.badge{font-size:10.5px!important;letter-spacing:0!important;text-transform:uppercase;padding:4px 8px!important}
+.size,.card .size{font-size:11px!important;padding:3px 8px!important}
+.wish{background:rgba(255,255,255,.9)!important;box-shadow:none!important}
+.grid,#pgrid,#tgrid{gap:34px 20px!important}
+@media (max-width:600px){.grid,#pgrid,#tgrid{gap:22px 12px!important}.card h3{font-size:13.5px!important}}
+.pvmain{border-radius:8px!important;box-shadow:none!important;background:#f4f4f4!important}
+.pvmain img{aspect-ratio:4/5!important;object-fit:cover!important}
+.pvthumbs img,.pthumbs img{object-fit:cover}
+/* calmer trust row */
+.trust .ic,.trust i,.trust svg{border:0!important;background:none!important;box-shadow:none!important}
+.trust b,.trust h4,.trust strong{font-weight:600!important;font-size:14px!important}
+/* filter chips refined */
+.chip,button.chip{border-radius:999px!important;border:1px solid #ddd!important;background:#fff!important;color:#111!important;font-weight:500}
+.chip.on,button.chip.on{background:#111!important;border-color:#111!important;color:#fff!important}
+.trees .card,#tgrid .card{border:0!important;background:transparent!important;box-shadow:none!important}
+.trees .card .body{padding:12px 2px 6px!important}
 </style>
 </head>
 <body>
@@ -1066,7 +1128,7 @@ $PHIC = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
   <a class="brand" href="#top">
    <svg class="lm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#c8102e"/><g transform="translate(12.5 7) scale(.61)"><path fill="#fff" d="M32 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L32 16.3l-5 2.8 1.2-5.5-4.2-3.8 5.6-.6z"/><path fill="#fff" d="M32 20L18 38h7L13 53h8L6 70h52L43 53h8L39 38h7z"/><rect x="28" y="70" width="8" height="8" rx="1.5" fill="#fff"/><circle cx="27" cy="45" r="2.4" fill="#c8102e"/><circle cx="38" cy="58" r="2.4" fill="#c8102e"/><circle cx="35" cy="33" r="2" fill="#c8102e"/></g></svg>
 
-   <span><b><?= str_replace('Gallery', '<em>Gallery</em>', h($store)) ?></b><small><?= $T('store_tagline') ?></small></span>
+   <span class="wm"><?php $sw = explode(' ', $store, 2); ?><b><?= h($sw[0]) ?></b><?php if (!empty($sw[1])): ?><i><?= h($sw[1]) ?></i><?php endif; ?></span>
   </a>
   <nav class="menu" id="menu">
    <?= bi('হোম', 'Home', 'a', ' href="#top"') ?>
@@ -1354,7 +1416,7 @@ function card(p,tree){
  return '<article class="card" data-id="'+p.id+'">'+
   '<div class="img '+(p.cls==='contain'?'contain ':'')+(p.cls&&p.cls!=='contain'?esc(p.cls):'')+'" data-open="'+p.id+'">'+wishBtn(p)+'<img src="'+esc(p.th||p.img)+'" alt="'+esc(p.name)+'" loading="lazy" width="600" height="600">'+
   badges(p,tree)+(p.size?'<span class="size">'+esc(p.size)+'</span>':'')+(!p.stock?'<span class="soldout">'+L('স্টক শেষ','Out of stock')+'</span>':'')+'</div>'+
-  '<div class="body"><h3>'+esc(p.name)+'</h3>'+(p.rc?'<div class="rc">'+stars(p.rating)+' ('+num(p.rc)+')</div>':'')+'<p class="desc">'+esc(desc(p))+'</p>'+(opt.length?'<span class="opts">'+opt.join(' · ')+'</span>':'')+lowq(p)+
+  '<div class="body" data-open="'+p.id+'"><h3>'+esc(p.name)+'</h3>'+(p.rc?'<div class="rc">'+stars(p.rating)+' ('+num(p.rc)+')</div>':'')+'<p class="desc">'+esc(desc(p))+'</p>'+(opt.length?'<span class="opts">'+opt.join(' · ')+'</span>':'')+lowq(p)+
   '<div class="row">'+priceHTML(p)+'</div>'+
   buyBtns(p)+'</div></article>'}
 
