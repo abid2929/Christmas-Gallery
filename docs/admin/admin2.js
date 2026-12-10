@@ -34,7 +34,7 @@ async function Products(V) {
 }
 async function delProd(id) { const f = findProd(id); if (!f || !confirm(`"${f.x.n}" প্রোডাক্টটা ডিলিট করবেন? পরে আর ফেরত আনা যাবে না।`)) return; DB.products[f.k].splice(f.j, 1); if (await save("products")) { toast("Deleted ✓"); if (location.hash.startsWith("#product/")) location.hash = "products"; else route() } }
 
-const QUICK_COLORS = { Black: "#111", White: "#fff", Brown: "#7a4a24", Grey: "#888", Blue: "#2563eb", Red: "#e23b3b", Pink: "#ec4899", Green: "#16a34a", Yellow: "#facc15", Purple: "#7c3aed", Orange: "#f97316", Beige: "#e8d8b8" };
+const QUICK_COLORS = { Black: "#111", White: "#fff", Brown: "#5a0a15", Grey: "#888", Blue: "#2563eb", Red: "#e23b3b", Pink: "#ec4899", Green: "#16a34a", Yellow: "#facc15", Purple: "#7c3aed", Orange: "#f97316", Beige: "#f4f4f4" };
 async function ProductEdit(V, id) {
   await load("products", true); await load("categories"); await load("collections");
   const isNew = !id || id === "new", f = isNew ? null : findProd(id); if (!isNew && !f) { V.innerHTML = '<div class="empty">Product not found.</div>'; return }
