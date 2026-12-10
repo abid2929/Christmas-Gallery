@@ -1025,6 +1025,36 @@ section.sec,#cats,#trees,#products,#reviews,#how,#contact{padding-top:44px!impor
 .xmas,.pkick{display:none!important}
 .hero .slide-grid h1,.hero .slide-grid h2{font-family:"Poppins","CGBn",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.3px!important}
 .brand b{font-family:"Playfair Display","CGBn",Georgia,serif!important}
+/* ===== Dec 10e: Bata / Apex style (black text, red only for logo, sale & key buttons) ===== */
+body{color:#111}
+.menu a{color:#111!important;font-weight:500}
+.menu a:hover{color:#c8102e!important}
+.card .body{text-align:left}
+.card h3{font-weight:500!important;color:#111!important;font-size:14.5px!important}
+.card .price{color:#111!important;font-weight:700!important}
+.card .price s{color:#999!important;font-weight:400}
+.card .price:has(s){color:#c8102e!important}
+.card .price.ask{color:#555!important;font-weight:500!important;font-size:13px!important}
+.card .opts{color:#888!important;font-size:12px}
+.card .order .btn,.trees .card .order .btn{background:#fff!important;color:#111!important;border:1px solid #111!important;box-shadow:none!important;border-radius:8px!important;font-weight:600}
+.card .order .btn svg{color:currentColor}
+.card .order .btn:hover,.trees .card .order .btn:hover{background:#111!important;color:#fff!important}
+.badge.nw,.badge.bs{background:#111!important;color:#fff!important;border-radius:4px!important;font-weight:600;letter-spacing:.3px}
+.badge.off,.badge.fd{background:#c8102e!important;color:#fff!important;border-radius:4px!important}
+.size,.card .size{background:#fff!important;color:#111!important;border:0!important;border-radius:4px!important;font-weight:500}
+.head h2{color:#111!important}
+.head .seeall{color:#111!important;text-decoration:underline;text-underline-offset:4px}
+.cat .cn{color:#111!important;font-weight:600!important}
+.cat small{color:#777!important;font-weight:400!important}
+.pvt .price,.pv .price{color:#111!important}
+.pvt .price:has(s){color:#c8102e!important}
+.badge.hl{background:#c8102e!important;color:#fff!important}
+footer h3,footer .fbrand{color:#111!important}footer a{color:#333!important}
+.trees .card .price.ask,.card .price.ask{color:#555!important}
+.trees .card .price{color:#111!important}
+.trust b,.trust h4,.trust strong,.trust .t b{color:#111!important}
+.trust svg{color:#c8102e}
+.pvt h1,.pv h1{color:#111!important}
 </style>
 </head>
 <body>
